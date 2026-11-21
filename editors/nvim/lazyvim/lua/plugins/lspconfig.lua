@@ -28,6 +28,14 @@ return {
 					},
 				},
 
+				vale_ls = {
+					root_markers = { ".vale.ini", ".git" },
+					init_options = {
+						installVale = false,
+						syncOnStartup = false,
+					},
+				},
+
 				oxlint = {
 					keys = {
 						{

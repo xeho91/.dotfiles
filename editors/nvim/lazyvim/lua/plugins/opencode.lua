@@ -31,7 +31,7 @@ return {
 				},
 			}
 
-			-- Pin prompts and commands to the session chosen in the Ctrl-X picker.
+			-- Keep OpenCode prompts and commands on the session chosen below.
 			local Server = require("opencode.server")
 			if not Server._nvim_session_picker_installed then
 				local resolve_session = Server.resolve_session
@@ -49,16 +49,14 @@ return {
 						end
 
 						return require("opencode.promise").reject(
-							"Selected OpenCode session is not available for "
-								.. vim.fn.getcwd()
-								.. ". Choose another session with <C-x>."
+							"Selected OpenCode session is not available for " .. vim.fn.getcwd()
 						)
 					end)
 				end
 				Server._nvim_session_picker_installed = true
 			end
 
-			local function select_opencode_session()
+			local function with_opencode_session(callback)
 				require("opencode.server.discovery")
 					.get()
 					:next(function(server)
@@ -76,7 +74,8 @@ return {
 								prompt = "OpenCode session:",
 								format_item = function(session)
 									local title = session.title or "Untitled session"
-									local selected = session.id == vim.g.opencode_selected_session_id and " [selected]" or ""
+									local selected = session.id == vim.g.opencode_selected_session_id and " [selected]"
+										or ""
 									return title .. " — " .. session.id .. selected
 								end,
 							}, function(session)
@@ -85,11 +84,10 @@ return {
 								end
 
 								vim.g.opencode_selected_session_id = session.id
-								vim.notify(
-									"OpenCode session: " .. (session.title or session.id),
-									vim.log.levels.INFO,
-									{ title = "opencode" }
-								)
+								vim.notify("OpenCode session: " .. (session.title or session.id), vim.log.levels.INFO, {
+									title = "opencode",
+								})
+								callback()
 							end)
 						end)
 					end)
@@ -100,31 +98,70 @@ return {
 
 			vim.o.autoread = true
 
+			-- Recommended/example keymaps
 			vim.keymap.set({ "n", "x" }, "<C-a>", function()
 				require("opencode").ask("@this: ")
 			end, { desc = "Ask OpenCode…" })
 
-			vim.keymap.set({ "n", "x" }, "<C-x>", select_opencode_session, { desc = "Select OpenCode session" })
-
-			vim.keymap.set({ "n", "x" }, "<leader>oa", function()
+			vim.keymap.set({ "n", "x" }, "<C-x>", function()
 				require("opencode").select()
-			end, { desc = "Select OpenCode action…" })
+			end, { desc = "Select OpenCode…" })
 
 			vim.keymap.set({ "n", "x" }, "go", function()
-				return require("opencode").operator("@this ")
-			end, { desc = "Append range to OpenCode", expr = true })
+				return require("opencode").operator("@this")
+			end, { desc = "Send range to OpenCode", expr = true })
 
 			vim.keymap.set({ "n" }, "goo", function()
-				return require("opencode").operator("@this ") .. "_"
-			end, { desc = "Append line to OpenCode", expr = true })
+				return require("opencode").operator("@this") .. "_"
+			end, { desc = "Send line to OpenCode", expr = true })
 
-			vim.keymap.set({ "n" }, "<S-C-u>", function()
-				require("opencode").command("session.half.page.up")
-			end, { desc = "Scroll OpenCode up" })
+			vim.keymap.set({ "n", "x" }, "<S-C-a>", function()
+				with_opencode_session(function()
+					require("opencode").ask("@this: ")
+				end)
+			end, { desc = "Ask OpenCode in selected session" })
 
-			vim.keymap.set({ "n" }, "<S-C-d>", function()
-				require("opencode").command("session.half.page.down")
-			end, { desc = "Scroll OpenCode down" })
+			vim.keymap.set({ "n", "x" }, "<S-C-x>", function()
+				with_opencode_session(function()
+					require("opencode").select()
+				end)
+			end, { desc = "Select OpenCode action in chosen session" })
+		end,
+	},
+	{
+		"nvim-lualine/lualine.nvim",
+		opts = function(_, opts)
+			table.insert(opts.sections.lualine_x, {
+				function()
+					return require("opencode").statusline()
+				end,
+			})
+		end,
+	},
+	{
+		"saghen/blink.cmp",
+		opts = function(_, opts)
+			opts.sources.per_filetype = opts.sources.per_filetype or {}
+			opts.sources.per_filetype.opencode_ask = { "lsp", "buffer" }
+
+			opts.sources.providers = opts.sources.providers or {}
+			opts.sources.providers.lsp = opts.sources.providers.lsp or {}
+			opts.sources.providers.lsp.fallbacks = {}
+			opts.sources.providers.lsp.override = opts.sources.providers.lsp.override or {}
+
+			local get_trigger_characters = opts.sources.providers.lsp.override.get_trigger_characters
+			opts.sources.providers.lsp.override.get_trigger_characters = function(self)
+				local characters = get_trigger_characters and get_trigger_characters(self)
+					or self:get_trigger_characters()
+				if not vim.tbl_contains(characters, "@") then
+					table.insert(characters, "@")
+				end
+				return characters
+			end
+
+			opts.completion = opts.completion or {}
+			opts.completion.trigger = opts.completion.trigger or {}
+			opts.completion.trigger.show_on_trigger_character = true
 		end,
 	},
 }

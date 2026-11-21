@@ -4,10 +4,10 @@ return {
 		"monaqa/dial.nvim",
 		-- stylua: ignore
 		keys = {
-			{ mode = "n", "<C-a>", function() return require("dial.map").inc_normal() end, expr = true, desc = "Increment" },
-			{ mode = "n", "<C-x>", function() return require("dial.map").dec_normal() end, expr = true, desc = "Decrement" },
-			{ mode = "v" ,"<C-a>", function() return require("dial.map").inc_visual() end, expr = true, desc = "Increment" },
-			{ mode = "v" ,"<C-x>", function() return require("dial.map").dec_visual() end, expr = true, desc = "Decrement" },
+			{ mode = "n", "<M-a>", function() return require("dial.map").inc_normal() end, expr = true, desc = "Increment" },
+			{ mode = "n", "<M-x>", function() return require("dial.map").dec_normal() end, expr = true, desc = "Decrement" },
+			{ mode = "v" ,"<M-a>", function() return require("dial.map").inc_visual() end, expr = true, desc = "Increment" },
+			{ mode = "v" ,"<M-x>", function() return require("dial.map").dec_visual() end, expr = true, desc = "Decrement" },
 		},
 		config = function()
 			local augend = require("dial.augend")
