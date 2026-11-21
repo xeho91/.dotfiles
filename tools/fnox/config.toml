@@ -1,0 +1,12 @@
+[providers.keychain]
+type = "keychain"
+service = "fnox"
+
+[providers.sync-age]
+type = "age"
+recipients = ["age1ja6v9hchpxaqg0jsl7te536wxf5wdfj0pcsepdr3tkp4w9z8fflqs6hunw"]
+key_file = "./age.txt"
+
+[secrets]
+OPENCODE_SERVER_PASSWORD= { provider = "keychain", value = "OPENCODE_SERVER_PASSWORD" }
+CONTEXT7_API_KEY = { provider = "keychain", value = "CONTEXT7_API_KEY" }

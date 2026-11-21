@@ -26,6 +26,10 @@
           "Authorization": "Bearer {env:CONTEXT7_API_KEY}"
         }
       },
+      "fnox": {
+        "type": "local",
+        "command": ["mise", "exec", "--", "fnox", "mcp"]
+      },
       "gitnexus": {
         "type": "local",
         "command": ["mise", "exec", "--", "gitnexus", "mcp"]
@@ -54,6 +58,7 @@
     { "action": "context7_query_docs", "resource": "*", "effect": "allow" },
     { "action": "edit", "resource": "*", "effect": "ask" },
     { "action": "external_directory", "resource": "*", "effect": "ask" },
+    { "action": "fnox_*", "resource": "*", "effect": "ask" },
     { "action": "gitnexus_*", "resource": "*", "effect": "allow" },
     { "action": "serena_*", "resource": "*", "effect": "allow" },
     { "action": "shell", "resource": "*", "effect": "ask" },
