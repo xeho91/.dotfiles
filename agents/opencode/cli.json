@@ -1,33 +1,6 @@
 {
   "$schema": "https://opencode.ai/v2/cli.json",
-  "keybinds": {
-    "command.palette.show": "ctrl+shift+p",
-    "session.sidebar.toggle": "<leader>b",
-    "session.child.first": "<leader>down",
-    "session.parent": "up"
-  },
-  "diffs": {
-    "fullscreen": true,
-    "single": false,
-    "tree": true,
-    "view": "split",
-    "wrap": "none"
-  },
-  "session": {
-    "sidebar": "auto",
-    "scrollbar": true,
-    "thinking": "show",
-    "image_preview": true,
-    "new_location": "launch",
-    "verbosity": "high"
-  },
   "animations": true,
-  "scroll": {
-    "acceleration": true
-  },
-  "prompt": {
-    "image_preview": true
-  },
   "attention": {
     "notifications": true,
     "sound": true
@@ -37,14 +10,41 @@
     "timing": true,
     "turn_tokens": "verbose"
   },
+  "diffs": {
+    "fullscreen": true,
+    "single": false,
+    "tree": true,
+    "view": "split",
+    "wrap": "none"
+  },
+  "experimental": {
+    "new-designs": true,
+    "client-mcp": true
+  },
+  "keybinds": {
+    "command.palette.show": "ctrl+shift+p",
+    "session.sidebar.toggle": "<leader>b",
+    "session.child.first": "<leader>down",
+    "session.parent": "up"
+  },
+  "prompt": {
+    "image_preview": true
+  },
+  "scroll": {
+    "acceleration": true
+  },
+  "session": {
+    "sidebar": "auto",
+    "scrollbar": true,
+    "thinking": "show",
+    "image_preview": true,
+    "new_location": "launch",
+    "verbosity": "high"
+  },
   "tabs": {
     "indicators": "status"
   },
   "theme": {
     "mode": "dark"
-  },
-  "experimental": {
-    "new-designs": true,
-    "client-mcp": true
   }
 }
