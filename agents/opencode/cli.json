@@ -32,7 +32,9 @@
     "sound": true
   },
   "debug": {
-    "devtools": true
+    "devtools": true,
+    "turn_tokens": "verbose",
+    "timing": true
   },
   "tabs": {
     "indicators": "status"
