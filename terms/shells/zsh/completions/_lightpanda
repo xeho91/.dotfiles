@@ -75,7 +75,8 @@ _lightpanda() {
                         '*--experimental-features[Enable an experimental, unstable feature]:experimental-features:_values -s , experimental-features "cors[]" "serviceworker[]" "privatecache[]" "animation[]"' \
                         '*--load-resources[Sub-resource to actually request]:load-resources:_values -s , load-resources "image[<img> sources, so that load/error reflects the real HTTP status]" "iframe[When enabled, <iframe> elements are fully loaded]" "worker[Enable loading dedicated and shared workers]" "stylesheet[Fetch external <link rel=stylesheet> resources so their rules contribute to computed styles (and therefore to visibility checks like display, visibility, opacity, pointer-events)]" "beacon[Send navigator.sendBeacon requests]" "none[Request none of them, overriding the default]"' \
                         '*--v8-flags-unsafe[Flags passed as-is to the V8 JavaScript engine, space-separated]:v8-flags-unsafe: ' \
-                        '*--v8-gc-hint-floor-mb[Floor under which cleanup events (e.g. page teardown) does not notify V8 of memory pressure]:v8-gc-hint-floor-mb: ' \
+                        '*--v8-gc-auto-min-mb[V8 heap size, in megabytes, below which V8 does not start a full garbage collection on its own]:v8-gc-auto-min-mb: ' \
+                        '*--v8-gc-request-min-mb[Heap size, in megabytes, below which cleanup events (e.g. page teardown) do not notify V8 of memory pressure]:v8-gc-request-min-mb: ' \
                         '*--v8-max-heap-mb[Maximum V8 heap size in megabytes, per browser instance]:v8-max-heap-mb: ' \
                         '*--watchdog-ms[Terminates JavaScript when the browser stalls — stays busy for this long without returning to its network poll (e.g. a page stuck in an endless script loop)]:watchdog-ms: ' \
                         '*--ca-cert[Load TLS root certificates from a PEM file]:ca-cert:_files' \
@@ -142,7 +143,8 @@ _lightpanda() {
                         '*--experimental-features[Enable an experimental, unstable feature]:experimental-features:_values -s , experimental-features "cors[]" "serviceworker[]" "privatecache[]" "animation[]"' \
                         '*--load-resources[Sub-resource to actually request]:load-resources:_values -s , load-resources "image[<img> sources, so that load/error reflects the real HTTP status]" "iframe[When enabled, <iframe> elements are fully loaded]" "worker[Enable loading dedicated and shared workers]" "stylesheet[Fetch external <link rel=stylesheet> resources so their rules contribute to computed styles (and therefore to visibility checks like display, visibility, opacity, pointer-events)]" "beacon[Send navigator.sendBeacon requests]" "none[Request none of them, overriding the default]"' \
                         '*--v8-flags-unsafe[Flags passed as-is to the V8 JavaScript engine, space-separated]:v8-flags-unsafe: ' \
-                        '*--v8-gc-hint-floor-mb[Floor under which cleanup events (e.g. page teardown) does not notify V8 of memory pressure]:v8-gc-hint-floor-mb: ' \
+                        '*--v8-gc-auto-min-mb[V8 heap size, in megabytes, below which V8 does not start a full garbage collection on its own]:v8-gc-auto-min-mb: ' \
+                        '*--v8-gc-request-min-mb[Heap size, in megabytes, below which cleanup events (e.g. page teardown) do not notify V8 of memory pressure]:v8-gc-request-min-mb: ' \
                         '*--v8-max-heap-mb[Maximum V8 heap size in megabytes, per browser instance]:v8-max-heap-mb: ' \
                         '*--watchdog-ms[Terminates JavaScript when the browser stalls — stays busy for this long without returning to its network poll (e.g. a page stuck in an endless script loop)]:watchdog-ms: ' \
                         '*--ca-cert[Load TLS root certificates from a PEM file]:ca-cert:_files' \
@@ -155,6 +157,8 @@ _lightpanda() {
                         '*--host[Host to bind when --port is set (e.g. 0.0.0.0 for all interfaces)]:host: ' \
                         '*--cdp-port[Also run a CDP (WebSocket) server on this port]:cdp-port: ' \
                         '*--http-session-timeout[Seconds before an idle HTTP session (--port) is closed]:http-session-timeout: ' \
+                        '*--tools[Expose only this tool]:tools:_values -s , tools "goto[]" "search[]" "markdown[]" "html[]" "screenshot[]" "links[]" "evaluate[]" "extract[]" "tree[]" "nodeDetails[]" "interactiveElements[]" "structuredData[]" "detectForms[]" "click[]" "fill[]" "scroll[]" "waitForSelector[]" "waitForScript[]" "waitForState[]" "hover[]" "press[]" "selectOption[]" "setChecked[]" "findElement[]" "consoleLogs[]" "getUrl[]" "getCookies[]" "getEnv[]" "popups[]" "download[]" "pageTools[]" "callPageTool[]" "classify[]" "acceptCookies[]" "login[]" "save[]" "run[]" "session_new[]" "session_list[]" "session_close[]"' \
+                        '*--list-tools[Print every tool name, comma-separated as --tools takes them, and exit]' \
                         '*--obey-robots[Fetches and obeys robots.txt of the target page]' \
                         '*--robot-store-entry-limit[Maximum number of entries kept in the RobotStore]:robot-store-entry-limit: ' \
                         '*--cors-store-entry-limit[Maximum number of entries kept in the CorsStore]:cors-store-entry-limit: ' \
@@ -196,7 +200,8 @@ _lightpanda() {
                         '*--experimental-features[Enable an experimental, unstable feature]:experimental-features:_values -s , experimental-features "cors[]" "serviceworker[]" "privatecache[]" "animation[]"' \
                         '*--load-resources[Sub-resource to actually request]:load-resources:_values -s , load-resources "image[<img> sources, so that load/error reflects the real HTTP status]" "iframe[When enabled, <iframe> elements are fully loaded]" "worker[Enable loading dedicated and shared workers]" "stylesheet[Fetch external <link rel=stylesheet> resources so their rules contribute to computed styles (and therefore to visibility checks like display, visibility, opacity, pointer-events)]" "beacon[Send navigator.sendBeacon requests]" "none[Request none of them, overriding the default]"' \
                         '*--v8-flags-unsafe[Flags passed as-is to the V8 JavaScript engine, space-separated]:v8-flags-unsafe: ' \
-                        '*--v8-gc-hint-floor-mb[Floor under which cleanup events (e.g. page teardown) does not notify V8 of memory pressure]:v8-gc-hint-floor-mb: ' \
+                        '*--v8-gc-auto-min-mb[V8 heap size, in megabytes, below which V8 does not start a full garbage collection on its own]:v8-gc-auto-min-mb: ' \
+                        '*--v8-gc-request-min-mb[Heap size, in megabytes, below which cleanup events (e.g. page teardown) do not notify V8 of memory pressure]:v8-gc-request-min-mb: ' \
                         '*--v8-max-heap-mb[Maximum V8 heap size in megabytes, per browser instance]:v8-max-heap-mb: ' \
                         '*--watchdog-ms[Terminates JavaScript when the browser stalls — stays busy for this long without returning to its network poll (e.g. a page stuck in an endless script loop)]:watchdog-ms: ' \
                         '*--ca-cert[Load TLS root certificates from a PEM file]:ca-cert:_files' \
@@ -260,7 +265,8 @@ _lightpanda() {
                         '*--experimental-features[Enable an experimental, unstable feature]:experimental-features:_values -s , experimental-features "cors[]" "serviceworker[]" "privatecache[]" "animation[]"' \
                         '*--load-resources[Sub-resource to actually request]:load-resources:_values -s , load-resources "image[<img> sources, so that load/error reflects the real HTTP status]" "iframe[When enabled, <iframe> elements are fully loaded]" "worker[Enable loading dedicated and shared workers]" "stylesheet[Fetch external <link rel=stylesheet> resources so their rules contribute to computed styles (and therefore to visibility checks like display, visibility, opacity, pointer-events)]" "beacon[Send navigator.sendBeacon requests]" "none[Request none of them, overriding the default]"' \
                         '*--v8-flags-unsafe[Flags passed as-is to the V8 JavaScript engine, space-separated]:v8-flags-unsafe: ' \
-                        '*--v8-gc-hint-floor-mb[Floor under which cleanup events (e.g. page teardown) does not notify V8 of memory pressure]:v8-gc-hint-floor-mb: ' \
+                        '*--v8-gc-auto-min-mb[V8 heap size, in megabytes, below which V8 does not start a full garbage collection on its own]:v8-gc-auto-min-mb: ' \
+                        '*--v8-gc-request-min-mb[Heap size, in megabytes, below which cleanup events (e.g. page teardown) do not notify V8 of memory pressure]:v8-gc-request-min-mb: ' \
                         '*--v8-max-heap-mb[Maximum V8 heap size in megabytes, per browser instance]:v8-max-heap-mb: ' \
                         '*--watchdog-ms[Terminates JavaScript when the browser stalls — stays busy for this long without returning to its network poll (e.g. a page stuck in an endless script loop)]:watchdog-ms: ' \
                         '*--ca-cert[Load TLS root certificates from a PEM file]:ca-cert:_files' \
@@ -310,7 +316,8 @@ _lightpanda() {
                         '*--experimental-features[Enable an experimental, unstable feature]:experimental-features:_values -s , experimental-features "cors[]" "serviceworker[]" "privatecache[]" "animation[]"' \
                         '*--load-resources[Sub-resource to actually request]:load-resources:_values -s , load-resources "image[<img> sources, so that load/error reflects the real HTTP status]" "iframe[When enabled, <iframe> elements are fully loaded]" "worker[Enable loading dedicated and shared workers]" "stylesheet[Fetch external <link rel=stylesheet> resources so their rules contribute to computed styles (and therefore to visibility checks like display, visibility, opacity, pointer-events)]" "beacon[Send navigator.sendBeacon requests]" "none[Request none of them, overriding the default]"' \
                         '*--v8-flags-unsafe[Flags passed as-is to the V8 JavaScript engine, space-separated]:v8-flags-unsafe: ' \
-                        '*--v8-gc-hint-floor-mb[Floor under which cleanup events (e.g. page teardown) does not notify V8 of memory pressure]:v8-gc-hint-floor-mb: ' \
+                        '*--v8-gc-auto-min-mb[V8 heap size, in megabytes, below which V8 does not start a full garbage collection on its own]:v8-gc-auto-min-mb: ' \
+                        '*--v8-gc-request-min-mb[Heap size, in megabytes, below which cleanup events (e.g. page teardown) do not notify V8 of memory pressure]:v8-gc-request-min-mb: ' \
                         '*--v8-max-heap-mb[Maximum V8 heap size in megabytes, per browser instance]:v8-max-heap-mb: ' \
                         '*--watchdog-ms[Terminates JavaScript when the browser stalls — stays busy for this long without returning to its network poll (e.g. a page stuck in an endless script loop)]:watchdog-ms: ' \
                         '*--ca-cert[Load TLS root certificates from a PEM file]:ca-cert:_files' \

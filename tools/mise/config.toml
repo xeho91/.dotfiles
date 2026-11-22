@@ -51,7 +51,7 @@ uv = { version = "0.13.9", os = ["macos"] }
 bat = { version = "0.26.1", os = ["macos"], postinstall = 'bat --completion zsh > "$ZDOTDIR/completions/_bat"' }
 bob = { version = "4.3.0", os = ["macos"], postinstall = 'bob complete zsh > "$ZDOTDIR/completions/_bob"' }
 bottom = { version = "0.15.0", os = ["macos"] }
-delta = { version = "0.20.1", os = ["macos"], postinstall = 'delta --generate-completion zsh > "$ZDOTDIR/completions/_delta"' }
+delta = { version = "0.21.2", postinstall = 'delta --generate-completion zsh > "$ZDOTDIR/completions/_delta"', os = ["macos"] }
 difftastic = { version = "0.72.0", os = ["macos"] }
 fastfetch = { version = "2.71.0", os = ["macos"] }
 fd = { version = "10.5.2", postinstall = 'fd --gen-completions zsh > "$ZDOTDIR/completions/_fd"', os = ["macos"] }
@@ -89,7 +89,7 @@ zoxide = { version = "0.10.0", os = ["macos"] }
 "pipx:serena-agent" = { version = "2.1.0", os = ["macos"] }
 "npm:chrome-devtools-mcp" = { version = "1.13.0", os = ["macos"] }
 "npm:gitnexus" = { version = "1.6.12", os = ["macos"] }
-"github:lightpanda-io/browser" = { version = "1.0.4", postinstall = 'lightpanda completion zsh > "$ZDOTDIR/completions/_lightpanda"', os = ["macos"] }
+"github:lightpanda-io/browser" = { version = "1.0.5", postinstall = 'lightpanda completion zsh > "$ZDOTDIR/completions/_lightpanda"', os = ["macos"] }
 
 [env]
 # Bob
