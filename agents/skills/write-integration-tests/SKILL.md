@@ -9,9 +9,8 @@ description: >-
 
 # Write Integration Tests
 
-Write focused integration tests for observable application behavior at a
-dependency boundary. Use this skill after the task selects integration testing
-or asks you to write an integration test. Test boundaries with:
+Write focused integration tests for observable application behavior at a dependency boundary.
+Test boundaries with:
 
 - **Infrastructure dependencies**, such as databases, filesystems, and message brokers
 - **Service interfaces**, such as HTTP APIs and service-to-service messaging
@@ -20,8 +19,11 @@ or asks you to write an integration test. Test boundaries with:
 
 ## Define the Integration Contract
 
-- An integration test checks how your application interacts with a dependency. Choose one integration point at a time.
-- Keep the test focused on the application's use of that dependency, not on proving the dependency itself works.
+- An integration test checks how your application interacts with a dependency.
+  Choose one integration point at a time.
+
+- Keep the test focused on the application's use of that dependency,
+  not on proving the dependency itself works.
 
 - Describe its behavior using the language of the people or code that rely on it:
   - **For application flows** - describe business behavior across the flow
@@ -38,6 +40,9 @@ or asks you to write an integration test. Test boundaries with:
 1. **Check the test scope and find the coverage gap.**
 
    - If the task asks which test level fits, use `choose-test-scope` first.
+   - If integration scope is unclear, consult the [Integration Tests section][fowler-integration-tests].
+     Use it to distinguish a dependency boundary test from broader end-to-end coverage.
+     Keep this skill's one-integration-point scope.
    - Trace the integration point and inspect existing tests at that scope.
    - Add a test when an important dependency interaction lacks coverage.
      Unit tests do not prove that the application interacts correctly with a dependency.
@@ -77,17 +82,15 @@ or asks you to write an integration test. Test boundaries with:
 
 5. **Make expectations reviewable.**
 
-   > [!CAUTION]
-   > Keep expected values explicit in assertions.
+   - Keep expected values explicit in assertions.
 
    > [!IMPORTANT]
    > Do NOT hide results behind production constants, computed expectations, or shared fixtures.
 
-   Review the diff as a code reviewer:
-
-   - Can I identify the input at the boundary?
-   - Can I tell which behavior at the integration point is under test?
-   - Can I see the expected result clearly and explicitly?
+   - Review the diff as a code reviewer by asking these questions:
+     > - Can I identify the input at the boundary?
+     > - Can I tell which behavior at the integration point is under test?
+     > - Can I see the expected result clearly and explicitly?
 
    See [Assertions](#assertions) for assertion-specific guidance.
 
@@ -138,7 +141,8 @@ or asks you to write an integration test. Test boundaries with:
 
 - **Keep tests deterministic.**
   Replace time, randomness,
-  or other unstable values only when they affect the behavior under test.
+  or other unstable values
+  only when they affect the behavior under test.
 
 - **Exercise the intended integration point.**
   Prefer a real dependency, such as a local database or filesystem, when it is practical and deterministic.
@@ -226,7 +230,8 @@ After completing a task that adds or changes integration tests,
 offer an optional, structured way to improve this skill:
 
 - Use the built-in question prompt or tool.
-  Do not ask in plaintext.
+  > [!CAUTION]
+  > Do NOT ask in plaintext.
 
 - Ask these specific questions:
   > 1. Did the guidance help choose the right behavior to test? _(`Yes` / `Partly` / `No`)_
@@ -252,4 +257,6 @@ offer an optional, structured way to improve this skill:
 
 ## References
 
-- [Practical Test Pyramid by Martin Fowler - Integration tests](https://martinfowler.com/articles/practical-test-pyramid.html#IntegrationTests)
+- [Practical Test Pyramid by Martin Fowler - Integration tests][fowler-integration-tests]
+
+[fowler-integration-tests]: https://martinfowler.com/articles/practical-test-pyramid.html#IntegrationTests

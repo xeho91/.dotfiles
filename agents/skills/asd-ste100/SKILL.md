@@ -89,7 +89,20 @@ These six habits cover most of what makes machine-written English hard to parse.
 
 1. Pick the mode (Strict or STE-flavored). Say which only when the user asked for the rule table — see Output Format.
 2. Read the input text once for meaning — do not start rewriting before you understand what it must still say afterward.
-3. Walk it sentence by sentence. Flag every rule violation from the Core Rewrite Rules tables and every habit from the Scan Checklist. In STE-flavored mode, flag the lexical rules but do not enforce them. That choice is for the rewrite. The linter has no flavored mode, and synonym rotation stays a hard finding. Pass `--disable synonym-rotation` to drop it. For a mechanical first pass over the structural rules, run `scripts/ste-lint.py` (stdin or file args, `--json` for structured output); it checks semicolons, sentence length, phrasal verbs, nominalization, marketing adjectives, synonym rotation, dangling-conjunction in supported list items, passive voice, and compound tenses, and by design never flags hedges or modality. `--baseline N` tolerates N hard violations (for adopting on existing docs); `--disable rule1,rule2` silences named rules.
+3. Walk the input sentence by sentence. Flag every rule violation and checklist habit.
+   In STE-flavored mode, flag lexical rules but do not enforce them. The linter has no
+   flavored mode, and synonym rotation stays a hard finding. Pass `--disable
+   synonym-rotation` to drop it.
+   For a mechanical first pass, run `scripts/ste-lint.py` (stdin or file args,
+   `--json` for structured output). It checks semicolons, sentence length, phrasal
+   verbs, nominalization, marketing adjectives, synonym rotation, supported dangling
+   conjunctions in list items, passive voice, and compound tenses. It never flags
+   hedges or modality. `--baseline N` tolerates N hard findings. `--disable
+   rule1,rule2` silences named rules.
+   A supplemental Vale style in `tools/vale/styles/STE` runs on Markdown and MDX
+   files. It checks semicolons, listed soft phrasal verbs, selected marketing terms,
+   common nominalization patterns, and possible passive voice. It does not replace
+   the Python linter or check its Markdown-aware and context-sensitive rules.
 4. Rewrite each flagged sentence to fix the violation while preserving the original meaning exactly. If a rewrite would drop necessary precision (a safety condition, a scope qualifier, a number), keep the longer phrasing and flag it instead of silently simplifying.
    - **Check modality before you commit to a rewrite.** Hedges ("may", "could", "sometimes", "is likely to") carry the author's confidence, and confidence is content. A shorter sentence that upgrades a hedge to a fact is not a simplification — it is a different claim. This is the most common way a well-intentioned STE rewrite goes wrong, because hedges are exactly what a length cap tempts you to cut.
    - Never add a fact the source did not state. A rewrite that reads better because it supplies a cause, a frequency, or a mechanism has stopped being a rewrite.

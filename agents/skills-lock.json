@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "skills": {
+    "context7-mcp": {
+      "source": "upstash/context7",
+      "commit": "b1e3611e32a8b1369ae526cacdf335ddfd6e5fbb",
+      "sourceType": "github",
+      "skillPath": "skills/context7-mcp/SKILL.md",
+      "computedHash": "8105830ecd307bf52bb7174e42a67a629cdb85a378d6e092145c8d5b8c7ab400"
+    }
+  }
+}
