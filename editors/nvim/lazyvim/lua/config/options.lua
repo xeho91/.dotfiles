@@ -11,6 +11,17 @@ vim.opt.colorcolumn = "110"
 vim.opt.autoread = true
 vim.opt.confirm = true
 
+local startup_cwd = vim.uv.cwd()
+vim.api.nvim_create_autocmd("VimEnter", {
+	once = true,
+	callback = function()
+		local git_dir = vim.fs.find(".git", { path = startup_cwd, upward = true })[1]
+		if git_dir then
+			vim.api.nvim_set_current_dir(vim.fs.dirname(git_dir))
+		end
+	end,
+})
+
 vim.g.lazyvim_prettier_needs_config = true
 vim.g.lazyvim_eslint_auto_format = true
 
