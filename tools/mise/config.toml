@@ -92,6 +92,9 @@ zoxide = { version = "0.10.0", os = ["macos"] }
 "github:lightpanda-io/browser" = { version = "1.0.4", postinstall = 'lightpanda completion zsh > "$ZDOTDIR/completions/_lightpanda"', os = ["macos"] }
 
 [env]
+# Bob
+BOB_CONFIG = "$XDG_CONFIG_HOME/bob/config.toml"
+
 # OpenCode
 OPENCODE_LOG_LEVEL = "debug"
 OPENCODE_SERVER_HOSTNAME = "127.0.0.1"

@@ -1,0 +1,30 @@
+# Configuration file for bob, the Neovim version manager.
+# Everything below is commented out, so bob falls back to its built-in defaults.
+# String values support environment variable substitution, e.g. '$HOME/.local/share/bob'.
+
+# Show the commits included in new nightly releases when updating. Default: true
+# enable_nightly_info = true
+
+# Compile neovim nightly or hash versions as release builds (slightly improved performance, no debug info). Default: false
+# enable_release_build = false
+
+# The folder in which neovim versions are downloaded to. Must exist if set.
+downloads_location = '$XDG_DATA_HOME/bob'
+
+# The path in which the proxied neovim installation will be located.
+installation_location = '$XDG_DATA_HOME/bob/nvim-bin'
+
+# The path to a file holding the used neovim version string, useful for config version tracking.
+# version_sync_file_location = '/home/user/.config/nvim/nvim.version'
+
+# A github mirror to use instead of https://github.com.
+# github_mirror = 'https://github.com'
+
+# The amount of rollbacks before bob starts deleting older ones, up to 255. Default: 3
+# rollback_limit = 3
+
+# Whether bob should automatically add the neovim proxy to your system PATH. Prompts on first use by default.
+# add_neovim_binary_to_path = true
+
+# If true, install/update/sync/uninstall/erase/rollback/use are allowed even while Neovim is running. Default: false
+# ignore_running_instances = false
