@@ -5,7 +5,8 @@
   },
   "agents": {
     "build": {
-      "color": "#C7811E"
+      "color": "#C7811E",
+      "permissions": [{ "action": "serena_replace_content", "resource": "*", "effect": "allow" }]
     },
     "plan": {
       "color": "#B38FF4"
@@ -69,6 +70,7 @@
     { "action": "fnox_*", "resource": "*", "effect": "ask" },
     { "action": "gitnexus_*", "resource": "*", "effect": "allow" },
     { "action": "serena_*", "resource": "*", "effect": "allow" },
+    { "action": "serena_replace_content", "resource": "*", "effect": "ask" },
     { "action": "shell", "resource": "*", "effect": "ask" },
     { "action": "shell", "resource": "git status*", "effect": "allow" },
     { "action": "shell", "resource": "git diff*", "effect": "allow" },
