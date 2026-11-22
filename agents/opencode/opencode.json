@@ -3,6 +3,14 @@
   "experimental": {
     "todo": true
   },
+  "agents": {
+    "build": {
+      "color": "#C7811E"
+    },
+    "plan": {
+      "color": "#B38FF4"
+    }
+  },
   "formatter": true,
   "mcp": {
     "servers": {
