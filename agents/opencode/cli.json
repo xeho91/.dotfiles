@@ -18,7 +18,8 @@
     "scrollbar": true,
     "thinking": "show",
     "image_preview": true,
-    "new_location": "launch"
+    "new_location": "launch",
+    "verbosity": "high"
   },
   "animations": true,
   "scroll": {
@@ -33,8 +34,8 @@
   },
   "debug": {
     "devtools": true,
-    "turn_tokens": "verbose",
-    "timing": true
+    "timing": true,
+    "turn_tokens": "verbose"
   },
   "tabs": {
     "indicators": "status"
