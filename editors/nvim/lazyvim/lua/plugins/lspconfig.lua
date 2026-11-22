@@ -9,25 +9,6 @@ return {
 
 				tombi = {},
 
-				harper_ls = {
-					filetypes = { "markdown", "text", "tex", "typst" },
-					settings = {
-						["harper-ls"] = {
-							dialect = "American",
-							diagnosticSeverity = "hint",
-							linters = {
-								SpellCheck = true,
-								SpelledNumbers = false,
-								SentenceCapitalization = true,
-								LongSentences = true,
-								RepeatedWords = true,
-								Spaces = true,
-								ExpandAbbreviations = false,
-							},
-						},
-					},
-				},
-
 				vale_ls = {
 					root_markers = { ".vale.ini", ".git" },
 					init_options = {
