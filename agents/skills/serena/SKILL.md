@@ -17,7 +17,7 @@ or implementations.
 - Use Serena for exact symbol definitions, references, and implementations.
 - Use Serena to list the symbols in a known file.
 - For codebase structure, symbol relationships, or execution flows,
-  load and follow the `gitnexus-exploring` skill.
+  load and follow the `gitnexus/gitnexus-exploring` skill.
 - For literal text searches, use the builtin `grep`.
 
 ## Workflow

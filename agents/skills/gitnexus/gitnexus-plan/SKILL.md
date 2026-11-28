@@ -10,7 +10,7 @@ navigation layer (where to look), statement-level PDG is the constraint layer
 (what gates and feeds the behavior), and your native targeted source reads are
 the verification layer (what is actually true right now). The output is a plan
 document plus a compact, machine-readable **implementation context pack**
-that a follow-up implementation agent (`gitnexus-work`, or any executor) can
+that a follow-up implementation agent (`gitnexus/gitnexus-work`, or any executor) can
 consume without repeating the investigation.
 
 ```
@@ -150,7 +150,7 @@ budget; when the budget runs out with questions still open, record them in
      do not build output and do not make that graph load-bearing. Record a
      **stale analyzer provenance — source-weighted limitation** in
      `index_refresh`, the plan header, and §12; rely on targeted source reads
-     or hand execution to `gitnexus-work`, which owns the build-current gate.
+     or hand execution to `gitnexus/gitnexus-work`, which owns the build-current gate.
    - Stale index → run `analyze --index-only` via the resolved runner
      (append `--pdg` when the task category will reach Phase 3) and re-read
      the context resource **only when runner provenance is known-current**.
@@ -295,7 +295,7 @@ instead of creating a new one:
    (d=1) dependent accounting is re-checked against the refreshed graph;
    PDG slices are built or expanded for the central functions when the
    layer is present.
-6. **Reconcile execution state.** If `gitnexus-work` already landed commits
+6. **Reconcile execution state.** If `gitnexus/gitnexus-work` already landed commits
    for this plan (a mid-execution route-back), mark the §7 steps present at
    HEAD as completed and re-sequence the remainder — the rewritten plan must
    be executable from the top without redoing landed steps.

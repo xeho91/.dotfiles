@@ -5,11 +5,11 @@ description: 'Use when executing an engineering plan produced by gitnexus-plan (
 
 # gitnexus-work — execute a gitnexus-plan
 
-Execute an implementation plan produced by `gitnexus-plan`, shipping it as a
+Execute an implementation plan produced by `gitnexus/gitnexus-plan`, shipping it as a
 sequence of verified, atomic commits. The plan's section 11
 (`implementation_context` pack) is the primary machine-readable input; the
 prose sections are its rationale. This skill **does** edit code — it is the
-executor counterpart to the planning-only `gitnexus-plan`.
+executor counterpart to the planning-only `gitnexus/gitnexus-plan`.
 
 ```
 /gitnexus-work <plan path>        # execute this plan
@@ -119,7 +119,7 @@ executor counterpart to the planning-only `gitnexus-plan`.
 
 ### Build-current/index-current procedure
 
-This is the single graph-freshness procedure owned by `gitnexus-work`; it
+This is the single graph-freshness procedure owned by `gitnexus/gitnexus-work`; it
 applies in plan mode and direct mode. Before every graph-dependent `impact`
 query, run the Build-current/index-current procedure. Before final graph
 verification, run the same Build-current/index-current procedure again.
@@ -229,7 +229,7 @@ last edit.
 Steps are independently actionable: after any commit the tree is coherent.
 If a step reveals the plan is wrong, stop that step, re-verify the affected
 claims at HEAD, and either adapt (small, in-scope deviation — record it in
-the commit message and final summary) or route back to `gitnexus-plan`
+the commit message and final summary) or route back to `gitnexus/gitnexus-plan`
 Deepen mode (structural miss) — with a one-line ask to the user when the
 choice isn't obvious.
 

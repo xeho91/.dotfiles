@@ -261,7 +261,7 @@ use the relevant builtin tools.
   - Also use it when the task requires DOM inspection, structured data extraction, or page interaction.
 
 - **Codebase structure and execution flows.**
-  Load and follow the `gitnexus-exploring` skill
+  Load and follow the `gitnexus/gitnexus-exploring` skill
   to explore code relationships and trace execution flows.
 
 - **Remote GitHub repositories.**
