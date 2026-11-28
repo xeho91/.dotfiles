@@ -11,7 +11,7 @@ Provide reusable, task-specific expertise and instructions
 that an agent can load for one narrowly scoped task.
 The goal is expert guidance on the narrowest subject that still meets the task's needs.
 
-Move through the skill-writing process by:
+Build the skill by following these instructions:
 
 - Define scope and limits in [Boundaries](#boundaries).
 - Gather request context and source material in [Input](#input).

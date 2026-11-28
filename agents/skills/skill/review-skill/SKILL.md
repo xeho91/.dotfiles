@@ -90,6 +90,12 @@ for each finding.
    Allow `## Workflow`, `## Guardrails`, `## Checklist`, `## Tooling`,
    and `## Resources` when they apply.
    Allow other task-relevant sections.
+   Do NOT include a body section titled `When to Use`.
+   Put activation intent in the frontmatter description.
+   Use the description checks in Step 3.
+   If the body repeats or adds activation criteria, report a Minor finding.
+   Recommend moving useful trigger details into the optimized description
+   and removing the body section.
    Do NOT require empty sections or a fixed order for additional sections.
    Check for a clear process, decision rules, required inputs,
    and expected outputs.

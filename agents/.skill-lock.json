@@ -10,24 +10,6 @@
       "installedAt": "2026-09-13T12:54:33.901Z",
       "updatedAt": "2026-09-13T12:54:33.901Z"
     },
-    "lean-build": {
-      "source": "JuliusBrussee/caveman",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/JuliusBrussee/caveman.git",
-      "skillPath": "skills/lean-build/SKILL.md",
-      "skillFolderHash": "47bc09c3509d7f58f0f890836ab7f382987fd487",
-      "installedAt": "2026-09-13T12:54:33.901Z",
-      "updatedAt": "2026-09-13T12:54:33.901Z"
-    },
-    "migration": {
-      "source": "JuliusBrussee/caveman",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/JuliusBrussee/caveman.git",
-      "skillPath": "skills/migration/SKILL.md",
-      "skillFolderHash": "b1066e51b4e7cb9a943554a98c3810653ccff059",
-      "installedAt": "2026-09-13T12:54:33.901Z",
-      "updatedAt": "2026-09-13T12:54:33.901Z"
-    },
     "safe-refactor": {
       "source": "JuliusBrussee/caveman",
       "sourceType": "github",
@@ -45,16 +27,6 @@
       "skillFolderHash": "f7316a9431eff84811b6fd100af70e6984751c91",
       "installedAt": "2026-09-13T12:54:33.902Z",
       "updatedAt": "2026-09-13T12:54:33.902Z"
-    },
-    "code-review-and-quality": {
-      "source": "addyosmani/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
-      "skillPath": "skills/code-review-and-quality/SKILL.md",
-      "skillFolderHash": "d887913952a310aa1c34e1ea7490b29b8ad41a4a",
-      "installedAt": "2026-09-13T13:24:24.898Z",
-      "updatedAt": "2026-11-18T17:04:10.151Z",
-      "commit": "39b723ceebf81474d0557c1fecd01eddab585563"
     },
     "code-simplification": {
       "source": "addyosmani/agent-skills",
@@ -102,16 +74,6 @@
       "skillFolderHash": "ec16987cde352dc79e2e291aebec4756040fa30d",
       "installedAt": "2026-09-13T13:24:24.899Z",
       "updatedAt": "2026-11-01T13:19:54.312Z"
-    },
-    "documentation-and-adrs": {
-      "source": "addyosmani/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
-      "skillPath": "skills/documentation-and-adrs/SKILL.md",
-      "skillFolderHash": "09b6d9f338a00bdecfc62ba7cad3221c41b48560",
-      "installedAt": "2026-09-13T13:24:24.900Z",
-      "updatedAt": "2026-11-18T17:04:10.259Z",
-      "commit": "39b723ceebf81474d0557c1fecd01eddab585563"
     },
     "doubt-driven-development": {
       "source": "addyosmani/agent-skills",
@@ -224,15 +186,6 @@
       "skillFolderHash": "be4e34bc66369fd35b4de2ed50d9f3e8af5b133a",
       "installedAt": "2026-09-13T15:09:09.406Z",
       "updatedAt": "2026-11-01T13:20:18.805Z"
-    },
-    "find-skills": {
-      "source": "vercel-labs/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/vercel-labs/skills.git",
-      "skillPath": "skills/find-skills/SKILL.md",
-      "skillFolderHash": "76a98a285cb0434f3d39e1a873823556330e398b",
-      "installedAt": "2026-09-13T15:09:19.442Z",
-      "updatedAt": "2026-09-13T15:09:19.442Z"
     },
     "vite": {
       "source": "antfu/skills",
