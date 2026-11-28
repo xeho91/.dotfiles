@@ -27,6 +27,7 @@ _lightpanda() {
                         '*--unix-socket[Listen on this Unix-domain socket (mode 0600) instead of TCP]:unix-socket:_files' \
                         '*--advertise-host[The host to advertise, e.g. in the /json/version response]:advertise-host: ' \
                         '*--protocol[Automation protocol to serve]:protocol:((cdp\:"Chrome DevTools Protocol (WebSocket on /)" webdriver\:"WebDriver BiDi (WebSocket on /session) plus the classic WebDriver session endpoints"))' \
+                        '*--cdp-allow-timezone-override[Let the CDP command Emulation.setTimezoneOverride change the time zone at runtime]' \
                         '*--cdp-max-connections[Maximum number of simultaneous CDP connections]:cdp-max-connections: ' \
                         '*--cdp-max-pending-connections[Maximum pending connections in the accept queue]:cdp-max-pending-connections: ' \
                         '*--cdp-max-message-size[Maximum allowed incoming websocket message size]:cdp-max-message-size: ' \
@@ -84,12 +85,13 @@ _lightpanda() {
                     ;;
                 fetch)
                     _arguments -s \
-                        '*--dump[Dumps the document to stdout]:dump:((html\:"Serialized HTML of the DOM" markdown\:"Converts content to Markdown" png\:"Text-only rendering of the page as a PNG image (base64 with --json)" pdf\:"Text-only rendering of the page as a PDF file (base64 with --json)" wpt\:"" semantic_tree\:"JSON-serialized semantic tree" semantic_tree_text\:"Pruned plain-text semantic tree" structured_data\:"JSON-LD, OpenGraph, Twitter card, meta and link tags as JSON"))' \
+                        '*--dump[Dumps the document to stdout]:dump:((html\:"Serialized HTML of the DOM" markdown\:"Converts content to Markdown" png\:"Rendering of the page as a PNG image (base64 with --json); see --png-mode" pdf\:"Text-only rendering of the page as a PDF file (base64 with --json)" wpt\:"" semantic_tree\:"JSON-serialized semantic tree" semantic_tree_text\:"Pruned plain-text semantic tree" structured_data\:"JSON-LD, OpenGraph, Twitter card, meta and link tags as JSON"))' \
                         '*--with-base[Add a <base> tag in dump]' \
                         '*--with-frames[Includes the contents of iframes]' \
                         '*--strip-mode[Tag group to remove from dump]:strip-mode:_values -s , strip-mode "js[Script and link\[as=script, rel=preload\]]" "ui[Includes img, picture, video, CSS and SVG]" "css[Includes style and link\[rel=stylesheet\]]" "invisible[Best-effort hidden elements (e.g. display\:none, <template>)]" "shell[Page chrome by markup\: nav, aside, dialog, page-level header and footer]" "clutter[Heuristic to keep only the main content, in the manner of reader modes]"' \
                         '*--dump-selector[Dump only the first element matching the CSS selector instead of the whole document]:dump-selector: ' \
                         '*--dump-max-bytes[Soft cap on the dumped html or markdown, in bytes]:dump-max-bytes: ' \
+                        '*--png-mode[How --dump png draws the page]:png-mode:((reader\:"The page'\''s text in one readable column" layout\:"How the layout engine sees the page"))' \
                         '*--fail-on-http-error[Exit with code 22 when any page'\''s HTTP status is 400 or above]' \
                         '*--markdown-alternate[With --dump markdown, when a page links a markdown version of itself (<link rel="alternate" type="text/markdown">), dump that file instead of converting the page]' \
                         '*--wait-ms[Wait time in milliseconds]:wait-ms: ' \
@@ -214,6 +216,7 @@ _lightpanda() {
                         '*--base-url[Override the API base URL for the provider]:base-url: ' \
                         '*--system-prompt[Override the default system prompt]:system-prompt: ' \
                         '*--task[One-shot mode: run a single user turn, print the final answer to stdout, and exit]:task: ' \
+                        '*--temperature[Sampling temperature for each model request (e.g. 0.1)]:temperature: ' \
                         '*--trace[Write one JSON line per step to PATH: each model call (latency, input, cached and output tokens) and each tool call (arguments, latency, result size, page URL and HTTP status), then a summary]:trace:_files' \
                         '*--trace-results[Also write each tool result'\''s text to the --trace file, as the model received it]' \
                         '*--save[Synthesize a replayable .js script from the --task run and write it to PATH, instead of printing the answer]:save:_files' \
