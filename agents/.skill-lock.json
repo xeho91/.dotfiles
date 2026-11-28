@@ -235,16 +235,6 @@
       "updatedAt": "2026-11-18T17:04:10.497Z",
       "commit": "aa014f04b3f5065010aef93662051ffea588335f"
     },
-    "asd-ste100": {
-      "source": "danyuchn/asd-ste100-skill",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/danyuchn/asd-ste100-skill.git",
-      "commit": "707362731928d0d92526c066df15dbbe6a378c07",
-      "skillPath": "SKILL.md",
-      "skillFolderHash": "707362731928d0d92526c066df15dbbe6a378c07",
-      "installedAt": "2026-11-17T21:28:43.395Z",
-      "updatedAt": "2026-11-17T21:28:43.395Z"
-    },
     "Choose Test Scope": {
       "source": "/Users/mateusz.kadlubowski/Projects/augustus/.opencode/skills",
       "sourceType": "local",
