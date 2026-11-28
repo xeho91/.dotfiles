@@ -491,6 +491,17 @@
       "skillFolderHash": "62ecde34c66164d6a29b63ec83105afc13a28e89",
       "installedAt": "2026-11-22T20:51:09.114Z",
       "updatedAt": "2026-11-22T20:51:09.114Z"
+    },
+    "grill-me": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mattpocock/skills.git",
+      "commit": "bbadaa631c37af594e5a05c9cefacd9956136b18",
+      "skillPath": "skills/productivity/grill-me/SKILL.md",
+      "skillFolderHash": "3df14e2d3a89459bf300614be9247e3ce74798f8",
+      "pluginName": "mattpocock-skills",
+      "installedAt": "2026-11-28T18:13:38.617Z",
+      "updatedAt": "2026-11-28T18:13:38.617Z"
     }
   },
   "dismissed": {
