@@ -46,24 +46,6 @@
       "installedAt": "2026-09-13T12:54:33.902Z",
       "updatedAt": "2026-09-13T12:54:33.902Z"
     },
-    "browser-testing-with-devtools": {
-      "source": "addyosmani/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
-      "skillPath": "skills/browser-testing-with-devtools/SKILL.md",
-      "skillFolderHash": "7ad5cf16aadfa2cc2d8d2bc7ec38246adf11e1c3",
-      "installedAt": "2026-09-13T13:24:24.897Z",
-      "updatedAt": "2026-11-01T13:19:42.554Z"
-    },
-    "ci-cd-and-automation": {
-      "source": "addyosmani/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
-      "skillPath": "skills/ci-cd-and-automation/SKILL.md",
-      "skillFolderHash": "7da17da7c380f6890d4fb495cd9adcf57d6d812a",
-      "installedAt": "2026-09-13T13:24:24.897Z",
-      "updatedAt": "2026-11-01T13:19:44.194Z"
-    },
     "code-review-and-quality": {
       "source": "addyosmani/agent-skills",
       "sourceType": "github",
@@ -310,14 +292,6 @@
       "installedAt": "2026-11-17T21:28:43.395Z",
       "updatedAt": "2026-11-17T21:28:43.395Z"
     },
-    "Write Skill": {
-      "source": "/Users/mateusz.kadlubowski/Projects/augustus/.opencode/skills/write-skill",
-      "sourceType": "local",
-      "sourceUrl": "/Users/mateusz.kadlubowski/Projects/augustus/.opencode/skills/write-skill",
-      "skillFolderHash": "ed9d5b9c4eafba06e61b341e9b9eac14724fb6599b7852bb97c236c23b17cb04",
-      "installedAt": "2026-11-18T16:09:15.057Z",
-      "updatedAt": "2026-11-18T16:09:15.057Z"
-    },
     "Choose Test Scope": {
       "source": "/Users/mateusz.kadlubowski/Projects/augustus/.opencode/skills",
       "sourceType": "local",
@@ -342,14 +316,6 @@
       "installedAt": "2026-11-18T16:10:15.883Z",
       "updatedAt": "2026-11-18T16:10:15.883Z"
     },
-    "Review Skill": {
-      "source": "/Users/mateusz.kadlubowski/.dotfiles/agents/skills/skill/review-skill",
-      "sourceType": "local",
-      "sourceUrl": "/Users/mateusz.kadlubowski/.dotfiles/agents/skills/skill/review-skill",
-      "skillFolderHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "installedAt": "2026-11-18T17:27:10.440Z",
-      "updatedAt": "2026-11-18T17:27:10.440Z"
-    },
     "context7-mcp": {
       "source": "upstash/context7",
       "sourceType": "github",
@@ -359,138 +325,6 @@
       "skillFolderHash": "8ee3d998ed21b0b4afd1bf61c09bbe754ee53ef3",
       "installedAt": "2026-11-22T12:19:08.220Z",
       "updatedAt": "2026-11-22T12:19:08.220Z"
-    },
-    "vale-ci": {
-      "source": "vale-cli/agent-tools",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/vale-cli/agent-tools.git",
-      "commit": "38310a02f0c57d5f72e68ac79186bbc426df0f76",
-      "skillPath": "skills/ci/SKILL.md",
-      "skillName": "ci",
-      "skillFolderHash": "1a404ce094bc88d0c214fd60292dddd6a9ebc0a0",
-      "installedAt": "2026-11-22T20:50:39.785Z",
-      "updatedAt": "2026-11-22T20:50:39.785Z"
-    },
-    "vale-commits": {
-      "source": "vale-cli/agent-tools",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/vale-cli/agent-tools.git",
-      "commit": "38310a02f0c57d5f72e68ac79186bbc426df0f76",
-      "skillPath": "skills/commits/SKILL.md",
-      "skillName": "commits",
-      "skillFolderHash": "0e8ad3843ec1a4c10de75b1dbe99ee28b1bb4746",
-      "installedAt": "2026-11-22T20:50:43.560Z",
-      "updatedAt": "2026-11-22T20:50:43.560Z"
-    },
-    "vale-doctor": {
-      "source": "vale-cli/agent-tools",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/vale-cli/agent-tools.git",
-      "commit": "38310a02f0c57d5f72e68ac79186bbc426df0f76",
-      "skillPath": "skills/doctor/SKILL.md",
-      "skillName": "doctor",
-      "skillFolderHash": "706c6eed35de7e689a9f883599b63639e2c1c8db",
-      "installedAt": "2026-11-22T20:50:45.974Z",
-      "updatedAt": "2026-11-22T20:50:45.974Z"
-    },
-    "vale-fix": {
-      "source": "vale-cli/agent-tools",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/vale-cli/agent-tools.git",
-      "commit": "38310a02f0c57d5f72e68ac79186bbc426df0f76",
-      "skillPath": "skills/fix/SKILL.md",
-      "skillName": "fix",
-      "skillFolderHash": "291b9b98b6838188ff990df9f5144b5b00a5f364",
-      "installedAt": "2026-11-22T20:50:48.721Z",
-      "updatedAt": "2026-11-22T20:50:48.721Z"
-    },
-    "vale-from-guide": {
-      "source": "vale-cli/agent-tools",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/vale-cli/agent-tools.git",
-      "commit": "38310a02f0c57d5f72e68ac79186bbc426df0f76",
-      "skillPath": "skills/from-guide/SKILL.md",
-      "skillName": "from-guide",
-      "skillFolderHash": "8e1b3fa60cbbe2edc8bb019f99ef76d85cf12c5c",
-      "installedAt": "2026-11-22T20:50:51.070Z",
-      "updatedAt": "2026-11-22T20:50:51.070Z"
-    },
-    "vale-ignore": {
-      "source": "vale-cli/agent-tools",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/vale-cli/agent-tools.git",
-      "commit": "38310a02f0c57d5f72e68ac79186bbc426df0f76",
-      "skillPath": "skills/ignore/SKILL.md",
-      "skillName": "ignore",
-      "skillFolderHash": "47377929e1c3f85f5905b6f94d921c17318f6888",
-      "installedAt": "2026-11-22T20:50:53.303Z",
-      "updatedAt": "2026-11-22T20:50:53.303Z"
-    },
-    "vale-onboard": {
-      "source": "vale-cli/agent-tools",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/vale-cli/agent-tools.git",
-      "commit": "38310a02f0c57d5f72e68ac79186bbc426df0f76",
-      "skillPath": "skills/onboard/SKILL.md",
-      "skillName": "onboard",
-      "skillFolderHash": "35622669cf098aeb52cc51cadb5cfba06f162d58",
-      "installedAt": "2026-11-22T20:50:56.559Z",
-      "updatedAt": "2026-11-22T20:50:56.559Z"
-    },
-    "vale-rule": {
-      "source": "vale-cli/agent-tools",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/vale-cli/agent-tools.git",
-      "commit": "38310a02f0c57d5f72e68ac79186bbc426df0f76",
-      "skillPath": "skills/rule/SKILL.md",
-      "skillName": "rule",
-      "skillFolderHash": "6e5507917ddb9523cc992e2c7f429fe8e35252bc",
-      "installedAt": "2026-11-22T20:50:59.354Z",
-      "updatedAt": "2026-11-22T20:50:59.354Z"
-    },
-    "vale-triage": {
-      "source": "vale-cli/agent-tools",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/vale-cli/agent-tools.git",
-      "commit": "38310a02f0c57d5f72e68ac79186bbc426df0f76",
-      "skillPath": "skills/triage/SKILL.md",
-      "skillName": "triage",
-      "skillFolderHash": "74dc3568e290b3d0e1205e82bd806f233f8b0607",
-      "installedAt": "2026-11-22T20:51:01.919Z",
-      "updatedAt": "2026-11-22T20:51:01.919Z"
-    },
-    "vale-tune": {
-      "source": "vale-cli/agent-tools",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/vale-cli/agent-tools.git",
-      "commit": "38310a02f0c57d5f72e68ac79186bbc426df0f76",
-      "skillPath": "skills/tune/SKILL.md",
-      "skillName": "tune",
-      "skillFolderHash": "9a65f20c8b556cf2f4b8a23706849e497f9ff926",
-      "installedAt": "2026-11-22T20:51:04.110Z",
-      "updatedAt": "2026-11-22T20:51:04.110Z"
-    },
-    "vale-vocab": {
-      "source": "vale-cli/agent-tools",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/vale-cli/agent-tools.git",
-      "commit": "38310a02f0c57d5f72e68ac79186bbc426df0f76",
-      "skillPath": "skills/vocab/SKILL.md",
-      "skillName": "vocab",
-      "skillFolderHash": "5c6388037878891b3ee3b02192bf60fe9bdd52b1",
-      "installedAt": "2026-11-22T20:51:06.750Z",
-      "updatedAt": "2026-11-22T20:51:06.750Z"
-    },
-    "vale-write-guide": {
-      "source": "vale-cli/agent-tools",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/vale-cli/agent-tools.git",
-      "commit": "38310a02f0c57d5f72e68ac79186bbc426df0f76",
-      "skillPath": "skills/write-guide/SKILL.md",
-      "skillName": "write-guide",
-      "skillFolderHash": "62ecde34c66164d6a29b63ec83105afc13a28e89",
-      "installedAt": "2026-11-22T20:51:09.114Z",
-      "updatedAt": "2026-11-22T20:51:09.114Z"
     },
     "grill-me": {
       "source": "mattpocock/skills",
