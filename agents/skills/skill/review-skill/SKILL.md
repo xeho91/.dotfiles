@@ -10,7 +10,7 @@ description: >-
 # Instructions
 
 Review skill files without editing them.
-Use `write-skill` to create or update a skill.
+Use `skill/write-skill` to create or update a skill.
 
 ## Boundaries
 

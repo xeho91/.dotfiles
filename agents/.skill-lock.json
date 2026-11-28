@@ -343,9 +343,9 @@
       "updatedAt": "2026-11-18T16:10:15.883Z"
     },
     "Review Skill": {
-      "source": "/Users/mateusz.kadlubowski/.dotfiles/agents/skills/review-skill",
+      "source": "/Users/mateusz.kadlubowski/.dotfiles/agents/skills/skill/review-skill",
       "sourceType": "local",
-      "sourceUrl": "/Users/mateusz.kadlubowski/.dotfiles/agents/skills/review-skill",
+      "sourceUrl": "/Users/mateusz.kadlubowski/.dotfiles/agents/skills/skill/review-skill",
       "skillFolderHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "installedAt": "2026-11-18T17:27:10.440Z",
       "updatedAt": "2026-11-18T17:27:10.440Z"

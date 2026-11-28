@@ -355,7 +355,7 @@ Keep routine steps and style preferences in normal text.
 
 ### W05: Review and validate
 
-Load and follow `review-skill` after drafting or updating the file.
+Load and follow `skill/review-skill` after drafting or updating the file.
 Preserve intended meaning when fixing findings.
 Do NOT weaken shared rules to silence one finding.
 If an exception is requested, keep it narrow.
