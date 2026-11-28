@@ -20,7 +20,7 @@ Create or revise an OpenCode agent for clear, consistent behavior.
    Keep unrelated behavior unchanged.
 
 2. Set the agent's purpose and limits before drafting.
-   State who will use it, what it does, what it must not do, and what it returns.
+   Define its intended users, purpose, limits, and output.
    Choose `primary`, `subagent`, or `all` based on how it will run.
    Ask one focused question if a missing choice changes the agent's behavior.
 
@@ -36,18 +36,51 @@ Create or revise an OpenCode agent for clear, consistent behavior.
    State the agent's role and core task first.
    Add only the workflow, limits, and output format needed for reliable work.
    Make conditions, stop points, and permission limits explicit.
-   Use wording that covers the number and type of inputs the agent may receive.
+    Use wording that covers the number and type of inputs the agent may receive.
+    Use clear, direct instructions at the level of detail the task needs.
+    Avoid brittle decision trees and vague assumptions.
+    If the target model is known, check its prompt guidance.
+    Match instruction detail to the model and task.
+    Start with the minimum useful prompt, then test it and add guidance
+    to address observed failures.
+    Prefer a few diverse examples of expected behavior over exhaustive
+    edge-case lists.
+    For agents used repeatedly, test representative cases and track
+    prompt behavior as instructions change.
+    See Anthropic's [context engineering guidance](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)
+    and OpenAI's [prompt engineering guide](https://developers.openai.com/api/docs/guides/prompt-engineering).
 
 ### Structure and checks
 
 6. Use `# Instructions` as the top-level heading in Markdown agent files.
    Start with a short introduction to the agent's role and core task.
-   For prompts with multiple sections, add a natural introduction that describes
-   and links to each major section.
-   Use `## Output` for response requirements.
+   For prompts with multiple sections, put `Your role is to:` before the role bullets.
+   Put the core task in the first bullet.
+   Use one bullet for each remaining major section.
+   Each section bullet states its responsibility and links to that section,
+   such as `- [Responsibility] - see [Input](#input)`.
+   Use Markdown headings to separate sections.
+   Order major sections as **Boundaries, Input, Output, Workflow, Guardrails**.
+   Use Boundaries for hard limits and Guardrails for scope controls,
+   tool-use rules, and stop conditions.
+   Include Guardrails when the agent needs those operational controls.
+   Use the Output section for response requirements.
    Add a subsection, such as `### Report Format`, when the agent needs a
    specific response structure.
    Do not add a standalone table of contents unless requested.
+
+   Keep major section headings plain, such as `## Boundaries`.
+   Give every rule or step under a major section a unique code,
+   even when no other section references it.
+   Use the section prefix and a two-digit sequence:
+   `B01` for Boundaries, `I01` for Input, `O01` for Output,
+   `W01` for Workflow, and `G01` for Guardrails.
+   Put each code in a descriptive subsection heading,
+   such as `### B01: Do not edit files`.
+   Use each code once in the agent file.
+   Keep a code when its title changes.
+   Link to the rule from each reference,
+   and update the fragment when the title changes.
    Check each fragment link against its heading's Markdown anchor.
 
 7. Include a reason only when it helps the agent choose an action.
@@ -61,8 +94,8 @@ Create or revise an OpenCode agent for clear, consistent behavior.
    conventions need them.
 
 9. Check the completed agent file and its section links.
-   When Vale is available, run it on the changed file.
-   Treat findings that do not fit agent prompts as genre mismatches.
+   Run Vale on the changed file when it is available,
+   and treat findings that do not fit agent prompts as genre mismatches.
    Do not weaken a useful instruction just to silence those findings.
    Report relevant findings and checks that you could not run.
 

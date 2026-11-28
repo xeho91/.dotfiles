@@ -46,24 +46,6 @@
       "installedAt": "2026-09-13T12:54:33.902Z",
       "updatedAt": "2026-09-13T12:54:33.902Z"
     },
-    "verify-and-stop": {
-      "source": "JuliusBrussee/caveman",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/JuliusBrussee/caveman.git",
-      "skillPath": "skills/verify-and-stop/SKILL.md",
-      "skillFolderHash": "daaaceac55b83384dc3685c3b946699b9bc29331",
-      "installedAt": "2026-09-13T12:54:33.902Z",
-      "updatedAt": "2026-09-13T12:54:33.902Z"
-    },
-    "api-and-interface-design": {
-      "source": "addyosmani/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
-      "skillPath": "skills/api-and-interface-design/SKILL.md",
-      "skillFolderHash": "f5d5abdf47ee8817f71a481eaaff9484bccdeda7",
-      "installedAt": "2026-09-13T13:24:24.894Z",
-      "updatedAt": "2026-11-01T13:19:40.741Z"
-    },
     "browser-testing-with-devtools": {
       "source": "addyosmani/agent-skills",
       "sourceType": "github",
@@ -168,15 +150,6 @@
       "updatedAt": "2026-11-18T17:04:10.289Z",
       "commit": "39b723ceebf81474d0557c1fecd01eddab585563"
     },
-    "git-workflow-and-versioning": {
-      "source": "addyosmani/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
-      "skillPath": "skills/git-workflow-and-versioning/SKILL.md",
-      "skillFolderHash": "3919738ebf5099160a723ef57abc3135fbf9d575",
-      "installedAt": "2026-09-13T13:24:24.902Z",
-      "updatedAt": "2026-11-01T13:20:02.561Z"
-    },
     "idea-refine": {
       "source": "addyosmani/agent-skills",
       "sourceType": "github",
@@ -222,16 +195,6 @@
       "installedAt": "2026-09-13T13:24:24.904Z",
       "updatedAt": "2026-11-01T13:20:08.513Z"
     },
-    "planning-and-task-breakdown": {
-      "source": "addyosmani/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
-      "skillPath": "skills/planning-and-task-breakdown/SKILL.md",
-      "skillFolderHash": "7a1798a5f848a910c2e29a76cda8374a57b8de0a",
-      "installedAt": "2026-09-13T13:24:24.905Z",
-      "updatedAt": "2026-11-18T17:04:10.318Z",
-      "commit": "39b723ceebf81474d0557c1fecd01eddab585563"
-    },
     "security-and-hardening": {
       "source": "addyosmani/agent-skills",
       "sourceType": "github",
@@ -241,15 +204,6 @@
       "installedAt": "2026-09-13T13:24:24.905Z",
       "updatedAt": "2026-11-18T17:04:10.356Z",
       "commit": "39b723ceebf81474d0557c1fecd01eddab585563"
-    },
-    "shipping-and-launch": {
-      "source": "addyosmani/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
-      "skillPath": "skills/shipping-and-launch/SKILL.md",
-      "skillFolderHash": "1a1a948604a436373a1fc825142bd10ad7c31b36",
-      "installedAt": "2026-09-13T13:24:24.905Z",
-      "updatedAt": "2026-11-01T13:20:12.051Z"
     },
     "source-driven-development": {
       "source": "addyosmani/agent-skills",
@@ -279,15 +233,6 @@
       "installedAt": "2026-09-13T13:24:24.907Z",
       "updatedAt": "2026-11-18T17:04:10.413Z",
       "commit": "39b723ceebf81474d0557c1fecd01eddab585563"
-    },
-    "using-agent-skills": {
-      "source": "addyosmani/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
-      "skillPath": "skills/using-agent-skills/SKILL.md",
-      "skillFolderHash": "81e8196f4dd4bf9fc5f0a1b827f4148af52a4391",
-      "installedAt": "2026-09-13T13:24:24.907Z",
-      "updatedAt": "2026-09-13T13:24:24.907Z"
     },
     "vitest": {
       "source": "antfu/skills",
@@ -334,15 +279,6 @@
       "skillFolderHash": "3116f3e62dbd02b44a598b1aa690d2a8938e8f89",
       "installedAt": "2026-09-13T15:16:57.800Z",
       "updatedAt": "2026-09-13T15:16:57.800Z"
-    },
-    "clarity": {
-      "source": "addyosmani/clarity",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/addyosmani/clarity.git",
-      "skillPath": "SKILL.md",
-      "skillFolderHash": "e27ceeff60368cf6966b4ea00a5b9b36418ee9a0",
-      "installedAt": "2026-09-13T15:18:27.914Z",
-      "updatedAt": "2026-09-13T15:18:27.914Z"
     },
     "zod": {
       "source": "pproenca/dot-skills",

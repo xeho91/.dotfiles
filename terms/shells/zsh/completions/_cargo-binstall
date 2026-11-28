@@ -23,6 +23,7 @@ _cargo-binstall() {
 '--bin-dir=[Path template for binary files in packages]:BIN_DIR:_default' \
 '--pkg-fmt=[Format for package downloads]:PKG_FMT:_default' \
 '--pkg-url=[URL template for package downloads]:TEMPLATE:_default' \
+'*--aliases=[Extra names to symlink to an installed binary, as \`BIN\:ALIAS\`]:BIN:ALIAS:_default' \
 '--rate-limit=[Override the rate limit duration]:LIMIT:_default' \
 '*--strategies=[Specify the strategies to be used, binstall will run the strategies specified in order]:STRATEGIES:(crate-meta-data quick-install compile)' \
 '*--disable-strategies=[Disable the strategies specified. If a strategy is specified in \`--strategies\` and \`--disable-strategies\`, then it will be removed]:STRATEGIES:(crate-meta-data quick-install compile)' \
@@ -31,6 +32,7 @@ _cargo-binstall() {
 '--root=[Install binaries with a custom cargo root]:ROOT:_files' \
 '--index=[The URL of the registry index to use]:INDEX:_default' \
 '(--index)--registry=[Name of the registry to use. Registry names are defined in Cargo configuration files <https\://doc.rust-lang.org/cargo/reference/config.html>]:REGISTRY:_default' \
+'--min-publish-age=[Only install a version of the crate published at least this long ago, as a cooldown against freshly published malicious releases]:AGE:_default' \
 '*--features=[Activate the specified features when installing from source]:FEATURES:_default' \
 '--min-tls-version=[Require a minimum TLS version from remote endpoints]:VERSION:(1.2 1.3)' \
 '--dns=[Select the DNS resolver used for all network requests]:RESOLVER:(system hickory)' \
@@ -49,6 +51,8 @@ _cargo-binstall() {
 '--no-track[By default, binstall keeps track of the installed packages with metadata files stored in the installation root directory]' \
 '--disable-telemetry[Disable statistics collection on popular crates]' \
 '--locked[This option will be passed through to all \`cargo-install\` invocations]' \
+'--no-default-features[Do not activate the \`default\` feature when installing from source]' \
+'--all-features[Activate all available features when installing from source]' \
 '--secure[Deprecated, here for back-compat only. Secure is now on by default]' \
 '--force[Force a crate to be installed even if it is already installed]' \
 '--allow-insecure-http[Allow plaintext HTTP requests to remote endpoints]' \

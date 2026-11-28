@@ -1,0 +1,13 @@
+extends: existence
+message: "Possible nominalized action '%s'. Use a direct verb when the meaning stays the same."
+level: suggestion
+ignorecase: true
+raw:
+  - '\b(perform|performs|performed|conduct|conducts|conducted|carry out|carries out|carried out)\s+(?:a|an|the)\s+\w+(?:tion|sion|ment|ance|ence|ysis)\b'
+tests:
+  - name: flags a common nominalization pattern
+    input: 'Perform an analysis of the report.'
+    contains: STE.Nominalization
+  - name: accepts a direct verb
+    input: 'Analyze the report.'
+    want: ''

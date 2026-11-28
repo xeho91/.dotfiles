@@ -1,5 +1,6 @@
 {
   "$schema": "https://opencode.ai/config.json",
+  "plugins": ["@datadog/opencode-plugin"],
   "experimental": {
     "todo": true
   },
@@ -9,7 +10,8 @@
       "permissions": [{ "action": "serena_replace_content", "resource": "*", "effect": "allow" }]
     },
     "plan": {
-      "color": "#B38FF4"
+      "color": "#B38FF4",
+      "disabled": true
     }
   },
   "formatter": true,

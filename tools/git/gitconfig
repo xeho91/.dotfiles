@@ -325,3 +325,5 @@
 [include]
 	# Identity profiles are selected by the machine-local aggregator
 	path = ~/.gitconfig.local
+[http]
+	sslCAInfo = /Library/Application Support/AikidoSecurity/EndpointProtection/run/endpoint-protection-openssl-combined-ca.pem

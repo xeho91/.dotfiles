@@ -1,0 +1,12 @@
+extends: Journals.Acronyms
+exceptions+:
+  - NOT
+tests:
+  - name: allows intentional emphasis
+    input: Do NOT use this skill for a design review.
+    want: ""
+
+  - name: still flags undefined acronyms
+    input: Use QZX in the plan.
+    want: |
+      1:5:House.AgentAcronyms:Spell out 'QZX' on first use.

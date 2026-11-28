@@ -130,6 +130,7 @@ never\:"Never query the terminal for its colors"))' \
 '--show-themes[Show example diff for available delta themes]' \
 '--tui[Run delta as a live interactive git interface, based on gitu]' \
 '--gitu[Run delta as a live interactive git interface, based on gitu]' \
+'--agent-instructions[Print instructions for AI agents on using delta]' \
 '-h[Print help (see more with '\''--help'\'')]' \
 '--help[Print help (see more with '\''--help'\'')]' \
 '-V[Print version]' \

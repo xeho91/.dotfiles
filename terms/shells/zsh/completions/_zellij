@@ -107,6 +107,7 @@ rename-session\:""))' \
 '--stacked-pane-list-orientation=[Whether new stacks show their titles in a column (vertical) or in a row (horizontal) default is vertical]:STACKED_PANE_LIST_ORIENTATION:(vertical horizontal)' \
 '--show-startup-tips=[Whether to show startup tips when starting a new session default is true]:SHOW_STARTUP_TIPS:(true false)' \
 '--show-release-notes=[Whether to show release notes on first run of a new version default is true]:SHOW_RELEASE_NOTES:(true false)' \
+'--show-setup-screen=[Whether to offer the desktop integration setup screen when a new session starts default is true]:SHOW_SETUP_SCREEN:(true false)' \
 '--advanced-mouse-actions=[Whether to enable mouse hover effects and pane grouping functionality default is true]:ADVANCED_MOUSE_ACTIONS:(true false)' \
 '--mouse-scroll-resize=[Whether Ctrl+ScrollWheel resizes panes default is true]:MOUSE_SCROLL_RESIZE:(true false)' \
 '--scroll-mode-sync=[Whether scrolling a pane implicitly enters (and leaving the scroll implicitly exits) Scroll mode default is true]:SCROLL_MODE_SYNC:(true false)' \
@@ -3099,6 +3100,7 @@ rename-session\:""))' \
 '--stacked-pane-list-orientation=[Whether new stacks show their titles in a column (vertical) or in a row (horizontal) default is vertical]:STACKED_PANE_LIST_ORIENTATION:(vertical horizontal)' \
 '--show-startup-tips=[Whether to show startup tips when starting a new session default is true]:SHOW_STARTUP_TIPS:(true false)' \
 '--show-release-notes=[Whether to show release notes on first run of a new version default is true]:SHOW_RELEASE_NOTES:(true false)' \
+'--show-setup-screen=[Whether to offer the desktop integration setup screen when a new session starts default is true]:SHOW_SETUP_SCREEN:(true false)' \
 '--advanced-mouse-actions=[Whether to enable mouse hover effects and pane grouping functionality default is true]:ADVANCED_MOUSE_ACTIONS:(true false)' \
 '--mouse-scroll-resize=[Whether Ctrl+ScrollWheel resizes panes default is true]:MOUSE_SCROLL_RESIZE:(true false)' \
 '--scroll-mode-sync=[Whether scrolling a pane implicitly enters (and leaving the scroll implicitly exits) Scroll mode default is true]:SCROLL_MODE_SYNC:(true false)' \
@@ -3255,6 +3257,7 @@ rename-session\:""))' \
 '--stacked-pane-list-orientation=[Whether new stacks show their titles in a column (vertical) or in a row (horizontal) default is vertical]:STACKED_PANE_LIST_ORIENTATION:(vertical horizontal)' \
 '--show-startup-tips=[Whether to show startup tips when starting a new session default is true]:SHOW_STARTUP_TIPS:(true false)' \
 '--show-release-notes=[Whether to show release notes on first run of a new version default is true]:SHOW_RELEASE_NOTES:(true false)' \
+'--show-setup-screen=[Whether to offer the desktop integration setup screen when a new session starts default is true]:SHOW_SETUP_SCREEN:(true false)' \
 '--advanced-mouse-actions=[Whether to enable mouse hover effects and pane grouping functionality default is true]:ADVANCED_MOUSE_ACTIONS:(true false)' \
 '--mouse-scroll-resize=[Whether Ctrl+ScrollWheel resizes panes default is true]:MOUSE_SCROLL_RESIZE:(true false)' \
 '--scroll-mode-sync=[Whether scrolling a pane implicitly enters (and leaving the scroll implicitly exits) Scroll mode default is true]:SCROLL_MODE_SYNC:(true false)' \
@@ -3621,6 +3624,18 @@ _arguments "${_arguments_options[@]}" : \
 '--help[Print help]' \
 && ret=0
 ;;
+(events)
+_arguments "${_arguments_options[@]}" : \
+'*-t+[Only emit events of these types (e.g. --type pane_focused tab_created)]:EVENT_TYPES:(pane_opened pane_closed pane_focused pane_renamed pane_moved pane_floating_changed pane_fullscreen_changed pane_exited pane_cwd_changed pane_command_changed tab_created tab_closed tab_renamed tab_moved tab_focused mode_changed client_attached client_detached session_renamed session_ending)' \
+'*--type=[Only emit events of these types (e.g. --type pane_focused tab_created)]:EVENT_TYPES:(pane_opened pane_closed pane_focused pane_renamed pane_moved pane_floating_changed pane_fullscreen_changed pane_exited pane_cwd_changed pane_command_changed tab_created tab_closed tab_renamed tab_moved tab_focused mode_changed client_attached client_detached session_renamed session_ending)' \
+'*-p+[Only emit events about these panes (e.g. terminal_1, plugin_2, or a bare number like 1)]:PANE_ID:_default' \
+'*--pane-id=[Only emit events about these panes (e.g. terminal_1, plugin_2, or a bare number like 1)]:PANE_ID:_default' \
+'*--tab-id=[Only emit events about these tabs or panes in them (stable tab ids, as shown by list-tabs)]:TAB_ID:_default' \
+'--no-initial-state[Do not emit the initial_state event describing the session when listening starts]' \
+'-h[Print help]' \
+'--help[Print help]' \
+&& ret=0
+;;
 (prompt)
 _arguments "${_arguments_options[@]}" : \
 '--title=[Title shown at the top of the popup (e.g. --title "Git")]:TITLE:_default' \
@@ -3964,6 +3979,7 @@ rename-session\:""))' \
 '--stacked-pane-list-orientation=[Whether new stacks show their titles in a column (vertical) or in a row (horizontal) default is vertical]:STACKED_PANE_LIST_ORIENTATION:(vertical horizontal)' \
 '--show-startup-tips=[Whether to show startup tips when starting a new session default is true]:SHOW_STARTUP_TIPS:(true false)' \
 '--show-release-notes=[Whether to show release notes on first run of a new version default is true]:SHOW_RELEASE_NOTES:(true false)' \
+'--show-setup-screen=[Whether to offer the desktop integration setup screen when a new session starts default is true]:SHOW_SETUP_SCREEN:(true false)' \
 '--advanced-mouse-actions=[Whether to enable mouse hover effects and pane grouping functionality default is true]:ADVANCED_MOUSE_ACTIONS:(true false)' \
 '--mouse-scroll-resize=[Whether Ctrl+ScrollWheel resizes panes default is true]:MOUSE_SCROLL_RESIZE:(true false)' \
 '--scroll-mode-sync=[Whether scrolling a pane implicitly enters (and leaving the scroll implicitly exits) Scroll mode default is true]:SCROLL_MODE_SYNC:(true false)' \
@@ -4536,6 +4552,10 @@ _arguments "${_arguments_options[@]}" : \
 _arguments "${_arguments_options[@]}" : \
 && ret=0
 ;;
+(events)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
 (prompt)
 _arguments "${_arguments_options[@]}" : \
 ":: :_zellij__subcmd__help__subcmd__prompt_commands" \
@@ -4653,6 +4673,7 @@ _zellij_commands() {
 'e:Edit file with default \$EDITOR / \$VISUAL Returns\: Created pane ID (format\: terminal_<id>)' \
 'pipe:Send data to one or more plugins, launch them if they are not running' \
 'subscribe:Subscribe to pane render updates (viewport and scrollback)' \
+'events:Stream structured session events (pane, tab, focus, mode, client and session changes) as JSON lines' \
 'prompt:Show a UI element to the person at the terminal and print their answer (e.g. zellij prompt confirm "Deploy?")' \
 'terminal:Open a session in the Zellij terminal, without another terminal emulator' \
 'help:Print this message or the help of the given subcommand(s)' \
@@ -5936,6 +5957,11 @@ _zellij__subcmd__edit_commands() {
     local commands; commands=()
     _describe -t commands 'zellij edit commands' commands "$@"
 }
+(( $+functions[_zellij__subcmd__events_commands] )) ||
+_zellij__subcmd__events_commands() {
+    local commands; commands=()
+    _describe -t commands 'zellij events commands' commands "$@"
+}
 (( $+functions[_zellij__subcmd__help_commands] )) ||
 _zellij__subcmd__help_commands() {
     local commands; commands=(
@@ -5956,6 +5982,7 @@ _zellij__subcmd__help_commands() {
 'edit:Edit file with default \$EDITOR / \$VISUAL Returns\: Created pane ID (format\: terminal_<id>)' \
 'pipe:Send data to one or more plugins, launch them if they are not running' \
 'subscribe:Subscribe to pane render updates (viewport and scrollback)' \
+'events:Stream structured session events (pane, tab, focus, mode, client and session changes) as JSON lines' \
 'prompt:Show a UI element to the person at the terminal and print their answer (e.g. zellij prompt confirm "Deploy?")' \
 'terminal:Open a session in the Zellij terminal, without another terminal emulator' \
 'help:Print this message or the help of the given subcommand(s)' \
@@ -6600,6 +6627,11 @@ _zellij__subcmd__help__subcmd__delete-session_commands() {
 _zellij__subcmd__help__subcmd__edit_commands() {
     local commands; commands=()
     _describe -t commands 'zellij help edit commands' commands "$@"
+}
+(( $+functions[_zellij__subcmd__help__subcmd__events_commands] )) ||
+_zellij__subcmd__help__subcmd__events_commands() {
+    local commands; commands=()
+    _describe -t commands 'zellij help events commands' commands "$@"
 }
 (( $+functions[_zellij__subcmd__help__subcmd__help_commands] )) ||
 _zellij__subcmd__help__subcmd__help_commands() {

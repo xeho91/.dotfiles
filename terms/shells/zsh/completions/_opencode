@@ -30,6 +30,7 @@ _opencode() {
     'session:Manage sessions'
     'service:Manage the background server'
     'reload:Reload configuration'
+    'machine:Manage remote machines'
     'pair:Print one-time links to connect a browser or app'
     'serve:Start the v2 API and web server'
   )
@@ -111,6 +112,9 @@ _opencode() {
           ;;
         reload)
           _opencode_reload
+          ;;
+        machine)
+          _opencode_machine
           ;;
         pair)
           _opencode_pair
@@ -762,6 +766,67 @@ _opencode_service_unset() {
 }
 
 _opencode_reload() {
+}
+
+_opencode_machine() {
+  local context state state_descr line
+  typeset -A opt_args
+
+  local -a commands
+  commands=(
+    'add:Add a machine and print a one-time join string'
+    'list:List machines'
+    'remove:Remove a machine'
+  )
+
+  local -a specs
+  specs=(
+    '1:command:->command'
+    '*::arg:->args'
+  )
+
+  _arguments -C "${specs[@]}"
+
+  case "$state" in
+    command)
+      _describe -t commands 'commands' commands
+      ;;
+    args)
+      case "$words[1]" in
+        add)
+          _opencode_machine_add
+          ;;
+        list)
+          _opencode_machine_list
+          ;;
+        remove)
+          _opencode_machine_remove
+          ;;
+      esac
+      ;;
+  esac
+}
+
+_opencode_machine_add() {
+  local -a specs
+  specs=(
+    '(--url)--url[Use an external HTTP(S) server URL in the join string]:value:'
+    '(--replace --no-replace)--replace[Replace the key of an already-paired machine]'
+    '(--replace --no-replace)--no-replace[Disable replace]'
+    ':Name of the machine:'
+  )
+  _arguments "${specs[@]}"
+}
+
+_opencode_machine_list() {
+}
+
+_opencode_machine_remove() {
+  local -a specs
+  specs=(
+    ':Name of the machine:'
+  )
+  _arguments "${specs[@]}"
 }
 
 _opencode_pair() {

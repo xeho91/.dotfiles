@@ -12,10 +12,10 @@
   },
   "diffs": {
     "fullscreen": true,
-    "single": false,
+    "single": true,
     "tree": true,
     "view": "split",
-    "wrap": "none"
+    "wrap": "word"
   },
   "experimental": {
     "new-designs": true,
@@ -34,15 +34,20 @@
     "acceleration": true
   },
   "session": {
-    "sidebar": "auto",
-    "scrollbar": true,
-    "thinking": "show",
     "image_preview": true,
+    "markdown": "rendered",
     "new_location": "launch",
-    "verbosity": "high"
+    "scrollbar": true,
+    "sidebar": "auto",
+    "thinking": "show",
+    "verbosity": "high",
+    "grouping": "auto",
+    "permissions": "prompt"
   },
   "tabs": {
-    "indicators": "status"
+    "indicators": "status",
+    "scope": "global",
+    "layout": "vertical"
   },
   "theme": {
     "mode": "dark"

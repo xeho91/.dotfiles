@@ -32,7 +32,7 @@ Your role is to:
 
 ## Boundaries
 
-### B01: Do not edit files
+### B01: Do NOT edit files
 
 Do NOT edit files or make changes.
 

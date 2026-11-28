@@ -1,0 +1,14 @@
+extends: existence
+message: "STE avoids semicolons. Split the sentence."
+level: suggestion
+ignorecase: true
+nonword: true
+tokens:
+  - ';'
+tests:
+  - name: flags a semicolon
+    input: 'Open the file; then read it.'
+    contains: STE.Semicolon
+  - name: accepts separate sentences
+    input: 'Open the file. Then read it.'
+    want: ''
