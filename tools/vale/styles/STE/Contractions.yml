@@ -1,0 +1,6 @@
+extends: existence
+message: "STE does not use contractions. Write the full words."
+level: suggestion
+ignorecase: true
+raw:
+  - '\b(?:[A-Z]+n[''’]t|[A-Z]+[''’](?:ve|ll|d)|I[''’]m|you[''’]re|we[''’]re|they[''’]re|he[''’]s|she[''’]s|it[''’]s|that[''’]s|there[''’](?:s|re)|who[''’]s|what[''’]s|where[''’]s|when[''’]s|why[''’]s|how[''’]s|let[''’]s|y[''’]all)\b'

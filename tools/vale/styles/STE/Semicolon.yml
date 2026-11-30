@@ -1,5 +1,5 @@
 extends: existence
-message: "STE avoids semicolons. Split the sentence."
+message: "Avoid semicolons. Use a full stop or restructure the sentence."
 level: suggestion
 ignorecase: true
 nonword: true

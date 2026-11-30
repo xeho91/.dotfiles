@@ -1,9 +1,14 @@
 extends: Journals.Acronyms
 exceptions+:
   - NOT
+  - SKILL
 tests:
   - name: allows intentional emphasis
     input: Do NOT use this skill for a design review.
+    want: ""
+
+  - name: allows the uppercase skill term
+    input: Read the SKILL file.
     want: ""
 
   - name: still flags undefined acronyms

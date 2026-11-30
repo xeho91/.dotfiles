@@ -1,0 +1,125 @@
+extends: script
+message: "Wrap prose lines at 120 characters."
+level: suggestion
+scope: raw
+script: |
+  text := import("text")
+
+  matches := []
+  count_chars := func(value) {
+    chars := text.re_find(`[^\r]`, value, -1)
+    return chars == undefined ? 0 : len(chars)
+  }
+  lines := text.split(scope, "\n")
+  offset := 0
+  in_frontmatter := len(lines) > 0 && text.trim_space(lines[0]) == "---"
+  in_fence := false
+  fence_char := ""
+
+  for i, line in lines {
+    if in_frontmatter {
+      if i > 0 && text.trim_space(line) == "---" {
+        in_frontmatter = false
+      }
+      offset += len(line) + 1
+      continue
+    }
+
+    if in_fence {
+      if fence_char == "`" && text.re_match("^ {0,3}`{3,}[ \t]*$", line) {
+        in_fence = false
+      } else if fence_char == "~" && text.re_match("^ {0,3}~{3,}[ \t]*$", line) {
+        in_fence = false
+      }
+      offset += len(line) + 1
+      continue
+    }
+
+    if text.re_match("^ {0,3}`{3,}", line) {
+      in_fence = true
+      fence_char = "`"
+      offset += len(line) + 1
+      continue
+    }
+    if text.re_match("^ {0,3}~{3,}", line) {
+      in_fence = true
+      fence_char = "~"
+      offset += len(line) + 1
+      continue
+    }
+
+    line_length := 0
+    cursor := 0
+    links := text.re_find(`!?\[[^\]\r]*\]\([^\r]*?\)|!?\[[^\]\r]*\]\[[^\]\r]*\]|<https?://[^>\r]+>|^\s*\[[^\]\r]+\]:[^\r]*`, line, -1)
+    if links != undefined {
+      for link in links {
+        segment := line[cursor:link[0].begin]
+        line_length += count_chars(segment)
+        cursor = link[0].end
+      }
+    }
+    line_length += count_chars(line[cursor:])
+
+    if line_length > 120 {
+      matches = append(matches, {
+        begin: offset,
+        end: offset + len(line),
+        message: "Wrap prose lines at 120 characters."
+      })
+    }
+
+    offset += len(line) + 1
+  }
+tests:
+  - name: flags prose over 120 characters
+    input: >-
+      abcdefghij abcdefghij abcdefghij abcdefghij abcdefghij abcdefghij
+      abcdefghij abcdefghij abcdefghij abcdefghij abcdefghij x
+    contains: House.LineLength
+  - name: reports the source line of the long prose
+    input: |-
+      Short line.
+      abcdefghij abcdefghij abcdefghij abcdefghij abcdefghij abcdefghij abcdefghij abcdefghij abcdefghij abcdefghij abcdefghij x
+    want: |
+      2:1:House.LineLength:Wrap prose lines at 120 characters.
+  - name: accepts a prose line at 120 characters
+    input: >-
+      abcdefghij abcdefghij abcdefghij abcdefghij abcdefghij abcdefghij
+      abcdefghij abcdefghij abcdefghij abcdefghij abcdefghij
+    want: ''
+  - name: counts Unicode characters instead of UTF-8 bytes
+    input: >-
+      éééééééééé éééééééééé éééééééééé éééééééééé éééééééééé éééééééééé
+    want: ''
+  - name: reports correct lines after Unicode text
+    input: |-
+      é
+      abcdefghij abcdefghij abcdefghij abcdefghij abcdefghij abcdefghij abcdefghij abcdefghij abcdefghij abcdefghij abcdefghij x
+    want: |
+      2:1:House.LineLength:Wrap prose lines at 120 characters.
+  - name: ignores long fenced code
+    input: |-
+      ```
+      abcdefghij abcdefghij abcdefghij abcdefghij abcdefghij abcdefghij abcdefghij abcdefghij abcdefghij abcdefghij abcdefghij x
+      ```
+    want: ''
+  - name: ignores long tilde-fenced code
+    input: |-
+      ~~~
+      abcdefghij abcdefghij abcdefghij abcdefghij abcdefghij abcdefghij abcdefghij abcdefghij abcdefghij abcdefghij abcdefghij x
+      ~~~
+    want: ''
+  - name: ignores long Markdown links
+    input: >-
+      [link](https://example.com/this/is/a/very/long/link/that/is/not/prose/and/does/not/count/toward/the/line/length/limit/abcdefghij/abcdefghij/abcdefghij/abcdefghij/abcdefghij/abcdefghij/abcdefghij/abcdefghij/abcdefghij/abcdefghij/abcdefghij)
+    want: ''
+  - name: ignores long reference-style links
+    input: >-
+      [link label with a very long destination identifier that does not count toward the maximum prose line width][long-reference-target-that-is-not-prose-and-does-not-count-toward-the-limit]
+    want: ''
+  - name: ignores frontmatter metadata
+    input: |-
+      ---
+      description: abcdefghij abcdefghij abcdefghij abcdefghij abcdefghij abcdefghij abcdefghij abcdefghij abcdefghij abcdefghij abcdefghij x
+      ---
+    want: ''

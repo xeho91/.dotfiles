@@ -1,0 +1,29 @@
+- name: flags a contraction in prose
+  rule: Contractions.yml
+  input: You can't skip this step.
+  contains: STE.Contractions
+
+- name: accepts a possessive
+  rule: Contractions.yml
+  input: The operator's manual is available.
+  absent: STE.Contractions
+
+- name: flags a pronoun contraction
+  rule: Contractions.yml
+  input: It's not active.
+  contains: STE.Contractions
+
+- name: flags a verb contraction
+  rule: Contractions.yml
+  input: The unit would've stopped.
+  contains: STE.Contractions
+
+- name: flags a curly-apostrophe contraction
+  rule: Contractions.yml
+  input: We’re ready.
+  contains: STE.Contractions
+
+- name: ignores a contraction in inline code
+  rule: Contractions.yml
+  input: Use `can't` as an example.
+  absent: STE.Contractions
