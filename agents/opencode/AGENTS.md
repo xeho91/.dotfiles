@@ -2,13 +2,9 @@
 
 ## Writing Style
 
-Use the `asd-ste100` skill for all responses.
-Apply its rules to keep text clear and unambiguous.
+Use the `write-ste` skill for all responses.
+Write in clear, direct language.
 Preserve meaning, conditions, and uncertainty.
-
-> [!CAUTION]
-> Do not claim strict ASD-STE100 compliance
-> unless checked against the official dictionary.
 
 ## CLI Commands
 

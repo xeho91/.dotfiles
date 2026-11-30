@@ -26,7 +26,7 @@ permissions:
     resource: "define-plan-approach"
     effect: allow
   - action: skill
-    resource: "asd-ste100"
+    resource: "write-ste"
     effect: allow
 ---
 
