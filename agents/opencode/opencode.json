@@ -17,6 +17,10 @@
   "formatter": true,
   "mcp": {
     "servers": {
+      "bruno": {
+        "type": "local",
+        "command": ["mise", "exec", "--", "bruno-mcp"]
+      },
       "chrome-devtools": {
         "type": "local",
         "command": [

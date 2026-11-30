@@ -87,6 +87,7 @@ zoxide = { version = "0.10.0", os = ["macos"] }
 
 # MCPs
 "pipx:serena-agent" = { version = "2.1.0", os = ["macos"] }
+"npm:@usebruno/mcp" = { version = "0.1.0", os = ["macos"] }
 "npm:chrome-devtools-mcp" = { version = "1.14.0", os = ["macos"] }
 "npm:gitnexus" = { version = "1.6.12", os = ["macos"] }
 "github:lightpanda-io/browser" = { version = "1.0.6", postinstall = 'lightpanda completion zsh > "$ZDOTDIR/completions/_lightpanda"', os = ["macos"] }
