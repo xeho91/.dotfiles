@@ -130,6 +130,16 @@
       "pluginName": "mattpocock-skills",
       "installedAt": "2026-11-28T18:13:38.617Z",
       "updatedAt": "2026-11-28T18:13:38.617Z"
+    },
+    "effect-ts": {
+      "source": "Effect-TS/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/Effect-TS/skills.git",
+      "commit": "155c50c911f9c99c294ef8a4461981c5bbe6453e",
+      "skillPath": "skills/effect-ts/SKILL.md",
+      "skillFolderHash": "f84d578e2b8cbcfa86ec14f68e31fa782f4566b1",
+      "installedAt": "2026-11-30T20:35:31.347Z",
+      "updatedAt": "2026-11-30T20:45:50.511Z"
     }
   },
   "dismissed": {

@@ -6,8 +6,10 @@
     "types": ["node"],
     "noEmit": true,
     "strict": true,
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
     "erasableSyntaxOnly": true,
     "verbatimModuleSyntax": true
   },
-  "include": ["count-tokens.ts"]
+  "include": ["cli.ts"]
 }
