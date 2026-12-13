@@ -120,17 +120,6 @@
       "installedAt": "2026-11-22T12:19:08.220Z",
       "updatedAt": "2026-11-22T12:19:08.220Z"
     },
-    "grill-me": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "commit": "bbadaa631c37af594e5a05c9cefacd9956136b18",
-      "skillPath": "skills/productivity/grill-me/SKILL.md",
-      "skillFolderHash": "3df14e2d3a89459bf300614be9247e3ce74798f8",
-      "pluginName": "mattpocock-skills",
-      "installedAt": "2026-11-28T18:13:38.617Z",
-      "updatedAt": "2026-11-28T18:13:38.617Z"
-    },
     "effect-ts": {
       "source": "Effect-TS/skills",
       "sourceType": "github",

@@ -112,13 +112,17 @@ and [TEMPLATE_GUIDE.md](reference/TEMPLATE_GUIDE.md) for section content.
 Apply every relevant standard in [STANDARDS.md](reference/STANDARDS.md).
 
 Run both deterministic checks from the
-[skill-checker-cli directory](../scripts/skill-checker-cli/):
+[agent-instructions-cli directory](../../../../clis/agent-instructions-cli/):
 
 - `pnpm run check check-description <path-to-SKILL.md>`
 - `pnpm run check check-body <path-to-SKILL.md>`
 
 The body check excludes frontmatter.
-Fix any failed check before returning the draft.
+A draft is fully validated only when both checks complete successfully.
+If a check fails, use its output to make a relevant correction, then rerun that check.
+Do not rerun a check against an unchanged draft.
+Stop when both checks pass or when you cannot correct the remaining failures within scope.
+If a check cannot run or still fails, report its status and blocker, and do NOT claim the draft is fully validated.
 
 ### W06: Return the draft
 

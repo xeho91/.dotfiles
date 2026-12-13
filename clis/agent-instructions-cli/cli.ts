@@ -1,3 +1,5 @@
+#!/usr/bin/env node
+
 import packageJson from "./package.json" with { type: "json" };
 
 import { NodeRuntime, NodeServices } from "@effect/platform-node";
@@ -9,7 +11,7 @@ import { checkDescriptionCmd } from "./cmd/check-description.ts";
 
 NodeRuntime.runMain(
 	Command.run(
-		Command.make("skill-checker-cli").pipe(
+		Command.make("agent-instructions-cli").pipe(
 			Command.withSubcommands([checkDescriptionCmd, checkBodyCmd]),
 			Command.withDescription("Run deterministic checks on an agent skill"),
 		),

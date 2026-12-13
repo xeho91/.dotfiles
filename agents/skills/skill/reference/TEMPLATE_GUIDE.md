@@ -76,6 +76,10 @@ Use a short action phrase.
 ### `<workflow_step_instructions>`
 
 Explain how to perform the step and any decision or check it requires.
+For validation or retry steps, define pass evidence
+and what to do when a check fails or cannot run.
+Set a retry limit or a clear stop-and-handoff condition.
+See [S09](STANDARDS.md#s09-completion-and-exit-criteria).
 
 ---
 

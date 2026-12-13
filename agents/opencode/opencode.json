@@ -1,7 +1,8 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "experimental": {
-    "todo": true
+    "todo": true,
+    "subagent_depth": 2
   },
   "agents": {
     "build": {
@@ -46,11 +47,19 @@
       },
       "gitnexus": {
         "type": "local",
-        "command": ["mise", "exec", "--", "gitnexus", "mcp"]
+        "command": ["mise", "exec", "--", "gitnexus", "mcp"],
+        "environment": {
+          "GITNEXUS_MCP_READ_ONLY": "1",
+          "GITNEXUS_MCP_ENABLE_REFRESH": "1"
+        }
       },
       "lightpanda": {
         "type": "local",
         "command": ["mise", "exec", "--", "lightpanda", "mcp"]
+      },
+      "plan-manager": {
+        "type": "local",
+        "command": ["mise", "exec", "--", "plan-manager-tui", "mcp"]
       },
       "serena": {
         "type": "local",

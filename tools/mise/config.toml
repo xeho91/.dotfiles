@@ -1,7 +1,19 @@
+include = [
+  "./includes/macos.toml",
+  "./includes/runtimes.toml",
+  "./includes/managers.toml",
+  "./includes/tools.toml",
+]
+
+[plugins]
+proton = "~/.dotfiles/tools/mise/backend/proton"
+
+[secrets.fnox]
+
 [settings]
-experimental = true
 env_cache = true
 env_cache_ttl = "1h"
+experimental = true
 
 [settings.github]
 credential_command = '$HOME/.local/share/mise/shims/gh auth token --hostname "$MISE_CREDENTIAL_HOST"'
@@ -9,140 +21,23 @@ credential_command = '$HOME/.local/share/mise/shims/gh auth token --hostname "$M
 [settings.npm]
 package_manager = "pnpm"
 
-[plugins]
-proton = "~/.dotfiles/tools/mise/backend/proton"
-
-[bootstrap.packages]
-# -----
-# macOS
-# -----
-# Casks
-"brew-cask:brave-browser" = { version = "latest", os = "macos" }
-"brew-cask:bruno" = { version = "latest", os = "macos" }
-"brew-cask:ghostty" = { version = "latest", os = "macos" }
-"brew-cask:font-jetbrains-mono-nerd-font" = { version = "latest", os = "macos" }
-"brew-cask:ngrok" = { version = "latest", os = "macos" }
-"brew-cask:orbstack" = { version = "latest", os = "macos" }
-"brew-cask:raycast" = { version = "latest", os = "macos" }
-# "brew-cask:tiny-cast" = { version = "latest", os = "macos" }
-"brew-cask:ungoogled-chromium" = { version = "latest", os = "macos" }
-"brew-cask:zen" = { version = "latest", os = "macos" }
-# Formulae
-"brew:bruno-cli" = { version = "latest", os = "macos" }
-"brew:gpg-tui" = { version = "latest", os = "macos" }
-"brew:mole" = { version = "latest", os = "macos" }
-"brew:openssl@3" = { version = "latest", os = "macos" }
-"brew:pinentry-mac" = { version = "latest", os = "macos" }
-"brew:terminal-notifier" = { version = "latest", os = "macos" }
+[task_config]
+includes = [
+  "mise-tasks",
+  ".mise-tasks",
+  ".mise/tasks",
+  ".config/mise/tasks",
+  "mise/tasks",
+  "{{ env.DOTFILES }}/tools/mise/tasks.toml",
+]
 
 [tools]
-# Runtimes
-go = { version = "1.27.4", os = ["macos"] }
-lua = { version = "5.5.1", os = ["macos"] }
-node = { version = "26.13.1", os = ["macos"] }
-rust = { version = "1.100.0", postinstall = 'rustup completions zsh cargo > "$ZDOTDIR/completions/_cargo"', os = ["macos"] }
-
-# Managers
-aqua = { version = "2.66.1", postinstall = 'aqua completion zsh > "$ZDOTDIR/completions/generated/aqua.zsh"', os = ["macos"] }
-pnpm = { version = "12.23.0", postinstall = 'pnpm completion zsh > "$ZDOTDIR/completions/generated/pnpm.zsh"', os = ["macos"] }
-uv = { version = "0.13.10", os = ["macos"] }
-
-# CLIs
-bat = { version = "0.26.1", os = ["macos"], postinstall = 'bat --completion zsh > "$ZDOTDIR/completions/_bat"' }
-bob = { version = "4.3.0", os = ["macos"], postinstall = 'bob complete zsh > "$ZDOTDIR/completions/_bob"' }
-bottom = { version = "0.15.0", os = ["macos"] }
-delta = { version = "0.22.0", postinstall = 'delta --generate-completion zsh > "$ZDOTDIR/completions/_delta"', os = ["macos"] }
-difftastic = { version = "0.72.0", os = ["macos"] }
-fastfetch = { version = "2.71.0", os = ["macos"] }
-fd = { version = "10.5.2", postinstall = 'fd --gen-completions zsh > "$ZDOTDIR/completions/_fd"', os = ["macos"] }
-fnox = { version = "1.50.0", workflow = "release.yml", os = ["macos"] }
-fzf = { version = "0.75.0", os = ["macos"] }
-gh = { version = "2.106.0", os = ["macos"] }
-gitleaks = { version = "8.30.1", os = ["macos"], postinstall = 'gitleaks completion zsh > "$ZDOTDIR/completions/_gitleaks"' }
-lazygit = { version = "0.66.3", postinstall = 'lazygit completion zsh > "$ZDOTDIR/completions/_lazygit"', os = ["macos"] }
-lsd = { version = "1.2.0", os = ["macos"] }
-mkcert = { version = "1.4.4", os = ["macos"] }
-opencode = { version = "2.4.2", allow_builds = ["@opencode/cli"], postinstall = 'opencode --completions zsh > "$ZDOTDIR/completions/_opencode"', os = ["macos"] }
-ripgrep = { version = "16.0.0", postinstall = 'rg --generate=complete-zsh > "$ZDOTDIR/completions/_rg"', os = ["macos"] }
-ripgrep-all = { version = "0.10.10", os = ["macos"] }
-starship = { version = "1.27.0", os = ["macos"], postinstall = 'starship completions zsh > "$ZDOTDIR/completions/_starship"' }
-tokei = { version = "15.0.0", os = ["macos"] }
-vale = { version = "3.29.0", os = ["macos"] }
-usage = { version = "7.4.1", workflow = "publish-cli.yml", os = ["macos"] }
-yazi = { version = "26.9.1", os = ["macos"] }
-zellij = { version = "0.46.1", postinstall = 'zellij setup --generate-completion zsh > "$ZDOTDIR/completions/_zellij"', os = ["macos"] }
-zoxide = { version = "0.10.0", os = ["macos"] }
-"aqua:cargo-bins/cargo-binstall" = { version = "1.28.0", postinstall = 'cargo-binstall --completions zsh > "$ZDOTDIR/completions/_cargo-binstall"', os = ["macos"] }
-"aqua:mfontanini/presenterm" = { version = "0.16.1", os = ["macos"] }
-"aqua:bensadeh/tailspin" = { version = "7.0.0", os = ["macos"], postinstall = 'tspin --completions zsh > "$ZDOTDIR/completions/_tspin"' }
-"cargo:netscanner" = { version = "0.6.43", os = ["macos"] }
-"github:FiloSottile/age" = { version = "1.3.2", os = ["macos"] }
-"github:ulyssa/iamb" = { version = "0.13.1", os = ["macos"], postinstall = 'iamb --completions zsh > "$ZDOTDIR/completions/_iamb"' }
-"github:erickochen/purple" = { version = "3.34.2", postinstall = 'purple --completions zsh > "$ZDOTDIR/completions/_purple"', os = ["macos"] }
-"github:dalance/procs" = { version = "v0.14.12", os = ["macos"] }
-"github:acheronfail/repgrep" = { version = "0.17.1", os = ["macos"] }
-"github:unkn0wn-root/resterm" = { version = "1.18.2", bin = "resterm", os = ["macos"] }
-"github:AmmarAbouZor/tui-journal" = { version = "0.18.0", os = ["macos"] }
-"github:agavra/tuicr" = { version = "0.30.0", os = ["macos"] }
-
-# MCPs
-"pipx:serena-agent" = { version = "2.1.0", os = ["macos"] }
-"npm:@usebruno/mcp" = { version = "0.1.0", os = ["macos"] }
-"npm:chrome-devtools-mcp" = { version = "1.14.0", os = ["macos"] }
-"npm:gitnexus" = { version = "1.6.12", os = ["macos"] }
-"github:lightpanda-io/browser" = { version = "1.0.6", postinstall = 'lightpanda completion zsh > "$ZDOTDIR/completions/_lightpanda"', os = ["macos"] }
-
-[env]
-# Bob
-BOB_CONFIG = "$XDG_CONFIG_HOME/bob/config.toml"
-
-# OpenCode
-OPENCODE_LOG_LEVEL = "debug"
-OPENCODE_SERVER_HOSTNAME = "127.0.0.1"
-OPENCODE_SERVER_PORT = "4096"
-
-# GitNexus
-GITNEXUS_SERVER_HOSTNAME = "127.0.0.1"
-GITNEXUS_SERVER_PORT = "4747"
-GITNEXUS_MCP_READ_ONLY = "1"
-GITNEXUS_MCP_ENABLE_REFRESH = "1"
-
-# Serena
-SERENA_MCP_HOSTNAME = "127.0.0.1"
-SERENA_MCP_PORT = "8000"
-SERENA_UI_HOSTNAME = "127.0.0.1"
-SERENA_UI_PORT = "24282"
-
-[secrets.fnox]
-
-[tasks."dash:gitnexus"]
-description = "Open GitNexus local server endpoint"
-run = "open http://${GITNEXUS_SERVER_HOSTNAME}:${GITNEXUS_SERVER_PORT}"
-
-[tasks."dash:serena"]
-description = "Open Serena dashboard"
-run = "open http://${SERENA_UI_HOSTNAME}:${SERENA_UI_PORT}"
-
-[tasks."ai"]
-description = "Start zellij with AI-related tools"
-run = "zellij --layout ai"
-
-[tasks.opencode]
-description = "Start OpenCode coding AI agent attached to its server"
-interactive = true
-run = "fnox exec -- opencode --server=http://${OPENCODE_SERVER_HOSTNAME}:${OPENCODE_SERVER_PORT} ${OPENCODE_DIR:-.}"
-alias = ["oc"]
-
-[tasks."mcp:serena"]
-description = "Start Serena MCP server"
-run = "serena start-mcp-server --context=ide --transport=sse --host=${SERENA_UI_HOSTNAME} --port=${SERENA_MCP_PORT} 2>&1 | tspin"
-alias = ["serena:start"]
-
-[tasks."server:gitnexus"]
-description = "Start GitNexus local graph server for the web UI"
-run = "gitnexus serve --host=${GITNEXUS_SERVER_HOSTNAME} --port=${GITNEXUS_SERVER_PORT}"
-
-[tasks."server:opencode"]
-description = "Start OpenCode server"
-run = "fnox exec -- opencode serve --print-logs --log-level=${OPENCODE_LOG_LEVEL} --hostname=${OPENCODE_SERVER_HOSTNAME} --port=${OPENCODE_SERVER_PORT} 2>&1 | tspin"
-alias = ["dev:server:oc"]
+bat = { version = "0.27.0", postinstall = 'bash "$DOTFILES/tools/mise/completion.sh" "$ZDOTDIR/completions/_bat" bat --completion zsh', os = ["macos"] }
+delta = { version = "0.23.0", postinstall = 'bash "$DOTFILES/tools/mise/completion.sh" "$ZDOTDIR/completions/_delta" delta --generate-completion zsh', os = ["macos"] }
+fastfetch = { version = "2.72.0", os = ["macos"] }
+fnox = { version = "1.51.0", workflow = "release.yml", postinstall = { run = "mise run --skip-tools link-config fnox fnox", when = "always" }, os = ["macos"] }
+"github:unkn0wn-root/resterm" = { version = "1.18.3", bin = "resterm", os = ["macos"] }
+lazygit = { version = "0.67.0", postinstall = { run = 'mise run --skip-tools link-config lazygit lazygit && bash "$DOTFILES/tools/mise/completion.sh" "$ZDOTDIR/completions/_lazygit" lazygit completion zsh', when = "always" }, os = ["macos"] }
+rust = { version = "1.100.1", postinstall = 'bash "$DOTFILES/tools/mise/completion.sh" "$ZDOTDIR/completions/_cargo" rustup completions zsh cargo', os = ["macos"] }
+usage = { version = "7.5.0", workflow = "publish-cli.yml", os = ["macos"] }
+zoxide = { version = "0.11.0", os = ["macos"] }

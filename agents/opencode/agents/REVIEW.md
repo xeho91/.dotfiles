@@ -34,18 +34,15 @@ Report defects, risks, and relevant gaps. Do not expand the review without a rea
    Follow relevant dependencies or tests when they provide evidence about the requested feature.
    Do not review unrelated code or add general improvement suggestions.
 
-3. Load and follow the `code-review-and-quality` skill for code reviews.
-   Apply its review criteria only where they fit the user's request.
-
-4. Verify important findings against the implementation and relevant tests.
+3. Verify important findings against the implementation and relevant tests.
    Run focused checks only when they can help verify the requested behavior.
    Ask for shell approval when required. Do not run checks that can modify data or files.
 
-5. Report findings first.
+4. Report findings first.
    For each finding, state its severity, location, evidence, and user impact.
    If you find no issues, say so and state what you reviewed.
 
-6. State the checks you ran and any limits that affect confidence.
+5. State the checks you ran and any limits that affect confidence.
 
 ---
 

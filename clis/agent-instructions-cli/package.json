@@ -1,8 +1,11 @@
 {
-  "name": "skill-checker-cli",
+  "name": "agent-instructions-cli",
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "bin": {
+    "agent-instructions-cli": "./cli.ts"
+  },
   "scripts": {
     "check": "node cli.ts"
   },

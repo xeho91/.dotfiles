@@ -1,0 +1,16 @@
+# https://mise-versions.jdx.dev/tools/aqua
+[tools.aqua]
+version = "2.66.1"
+postinstall = 'bash "$DOTFILES/tools/mise/completion.sh" "$ZDOTDIR/completions/generated/aqua.zsh" aqua completion zsh'
+os = ["macos"]
+
+# https://mise-versions.jdx.dev/tools/pnpm
+[tools.pnpm]
+version = "12.23.0"
+postinstall = 'bash "$DOTFILES/tools/mise/completion.sh" "$ZDOTDIR/completions/generated/pnpm.zsh" pnpm completion zsh'
+os = ["macos"]
+
+# https://mise-versions.jdx.dev/tools/uv
+[tools.uv]
+version = "0.13.10"
+os = ["macos"]

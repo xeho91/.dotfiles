@@ -1,0 +1,7 @@
+{"date":"2026-12-02T14:59:19Z","usefulness":"yes","feedback":"","suggested_change":""}
+{"date":"2026-12-04T09:11:47Z","usefulness":"yes","feedback":"no","suggested_change":"no idea"}
+{"date":"2026-12-04T11:32:28Z","usefulness":"yes","feedback":"Spying on logs isn't critical to add in tests.","suggested_change":"Do not require logger spies in integration tests."}
+{"date":"2026-12-04T12:10:10Z","usefulness":"yes","feedback":"Nothing","suggested_change":"No change"}
+{"date":"2026-12-07T18:14:48Z","usefulness":"yes","feedback":"No","suggested_change":"No change"}
+{"date":"2026-12-08T15:40:24Z","usefulness":"no","feedback":"There should be absolutely no if conditions inside tests. The table-driven test used DRY where two explicit test cases would be clearer.","suggested_change":"Prefer separate integration test cases over branching or table-driven setup when each case can be written plainly."}
+{"date":"2026-12-11T09:17:20Z","usefulness":"Yes","feedback":"Nothing unclear, missing, or overly restrictive.","suggested_change":"No change."}

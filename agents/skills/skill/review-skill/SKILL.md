@@ -62,18 +62,24 @@ Return this report in chat:
 
 ## Validation
 
-- [ ] Vale
-- [ ] Description
-- [ ] Size
+- Vale: <PASS | FAIL | NOT RUN — reason>
+- Description: <PASS | FAIL | NOT RUN — reason>
+- Size: <PASS | FAIL | NOT RUN — reason>
 ```
 
-- Check a box only when the validation passes.
+- Record exactly one status for each validation:
+  `PASS`, `FAIL`, or `NOT RUN — <reason>`.
+- Use `PASS` only when there is evidence that the check passed.
+  Use `FAIL` when the check ran and did not pass.
+  Use `NOT RUN` when the check could not or was not run, and state why.
+- Keep validation outcomes in the `Validation` section.
+  Do NOT report a validation failure as a review finding.
 - `Vale` passes when its custom tests pass and the target has no error-level alerts.
 - `Description` passes when the
-  [description checker](../scripts/skill-checker-cli/cmd/check-description.ts)
+  [description checker](../../../../clis/agent-instructions-cli/cmd/check-description.ts)
   reports `description: pass`.
 - `Size` passes when the
-  [body checker](../scripts/skill-checker-cli/cmd/check-body.ts)
+  [body checker](../../../../clis/agent-instructions-cli/cmd/check-body.ts)
   reports `size: pass`.
 
 > [!IMPORTANT]
@@ -153,7 +159,7 @@ Compare the description with the [description optimization guide].
 
 - Run `pnpm run check check-description <path-to-SKILL.md>` and
   `pnpm run check check-body <path-to-SKILL.md>` from the
-  [skill-checker-cli directory](../scripts/skill-checker-cli/).
+  [agent-instructions-cli directory](../../../../clis/agent-instructions-cli/).
 
 - Test local links and required supporting files.
 
@@ -175,6 +181,9 @@ Assign each finding a severity using [O03](#o03-severity).
 - **Clarity and deterministic results**
   - [ ] Assess whether the target's instructions and expected outputs are clear.
   - [ ] Check whether outputs are deterministic when the input allows them.
+  - [ ] Assess whether the target workflow defines observable completion evidence
+        and a clear failed or unavailable-check path plus a bounded retry
+        or stop/handoff condition when applicable.
   - [ ] If prose alone may not produce reliable results, report the limitation
         without prescribing or creating a supporting artifact.
 

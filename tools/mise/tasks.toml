@@ -1,0 +1,94 @@
+["dash:gitnexus"]
+description = "Open GitNexus local server endpoint"
+env = {
+  GITNEXUS_SERVER_HOSTNAME = "127.0.0.1",
+  GITNEXUS_SERVER_PORT = "4747",
+}
+run = "open http://${GITNEXUS_SERVER_HOSTNAME}:${GITNEXUS_SERVER_PORT}"
+
+["server:gitnexus"]
+description = "Start GitNexus local graph server for the web UI"
+env = {
+  GITNEXUS_SERVER_HOSTNAME = "127.0.0.1",
+  GITNEXUS_SERVER_PORT = "4747",
+}
+run = "gitnexus serve --host=${GITNEXUS_SERVER_HOSTNAME} --port=${GITNEXUS_SERVER_PORT}"
+
+[link-config]
+usage = '''
+arg "<source>" help="Path under tools/ to link"
+arg "<destination>" help="Config directory name or absolute destination path"
+'''
+run = '''
+set -eu
+umask 077
+dotfiles="${DOTFILES:-$HOME/.dotfiles}"
+xdg_config_home="${XDG_CONFIG_HOME:-$HOME/.config}"
+source_arg="${usage_source?}"
+destination_arg="${usage_destination?}"
+
+case "$source_arg" in
+  /*) src="$source_arg" ;;
+  *) src="$dotfiles/tools/$source_arg" ;;
+esac
+
+case "$destination_arg" in
+  /*) dst="$destination_arg" ;;
+  *) dst="$xdg_config_home/$destination_arg" ;;
+esac
+
+case "$dst" in
+  "$HOME"/*) ;;
+  *) printf '[ fail ] Refusing to touch path outside $HOME: %s\n' "$dst" >&2; exit 1 ;;
+esac
+
+mkdir -p "$(dirname "$dst")"
+
+if [ -L "$dst" ] && [ "$(readlink "$dst")" = "$src" ]; then
+  printf '[ link-config ] Already symlinked: %s\n' "$dst"
+  exit 0
+fi
+
+if [ -e "$dst" ] || [ -L "$dst" ]; then
+  backup="$dst.backup-$(date +%Y%m%d-%H%M%S)"
+  printf '[ warn ] Backing up %s to %s\n' "$dst" "$backup" >&2
+  mv "$dst" "$backup"
+fi
+
+ln -sv "$src" "$dst"
+'''
+
+[opencode]
+description = "Start OpenCode coding AI agent attached to its server"
+interactive = true
+run = "fnox exec -- opencode --server=http://${OPENCODE_SERVER_HOSTNAME}:${OPENCODE_SERVER_PORT} ${OPENCODE_DIR:-.}"
+alias = ["oc"]
+
+["server:opencode"]
+description = "Start OpenCode server"
+env = {
+  OPENCODE_LOG_LEVEL = "debug",
+}
+run = "fnox exec -- opencode serve --print-logs --log-level=${OPENCODE_LOG_LEVEL} --hostname=${OPENCODE_SERVER_HOSTNAME} --port=${OPENCODE_SERVER_PORT} 2>&1 | tspin"
+alias = ["dev:server:oc"]
+
+["dash:serena"]
+description = "Open Serena dashboard"
+env = {
+  SERENA_UI_HOSTNAME = "127.0.0.1",
+  SERENA_UI_PORT = "24282",
+}
+run = "open http://${SERENA_UI_HOSTNAME}:${SERENA_UI_PORT}"
+
+["mcp:serena"]
+description = "Start Serena MCP server"
+env = {
+  SERENA_UI_HOSTNAME = "127.0.0.1",
+  SERENA_MCP_PORT = "8000",
+}
+run = "serena start-mcp-server --context=ide --transport=sse --host=${SERENA_UI_HOSTNAME} --port=${SERENA_MCP_PORT} 2>&1 | tspin"
+alias = ["serena:start"]
+
+[ai]
+description = "Start zellij with AI-related tools"
+run = "zellij --layout ai"

@@ -99,3 +99,15 @@ Multiple peer instructions:
 - Add concise bullets with linked breadcrumbs to relevant body sections.
 - Keep the overview navigational.
   Do NOT repeat boundaries or detailed instructions from those sections.
+
+---
+
+## S09: Completion and exit criteria
+
+- When a workflow includes validation or repeated attempts,
+  define the observable evidence required for completion.
+- State what to do when a required check fails or cannot run.
+  Report those outcomes distinctly.
+- Bound retries or iterations,
+  or state a clear condition for stopping and handing off.
+- Do NOT claim that validation passed without evidence.

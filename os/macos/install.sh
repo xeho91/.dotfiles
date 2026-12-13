@@ -16,6 +16,9 @@ DOTFILES_REPO="${DOTFILES_REPO:-"https://github.com/xeho91/.dotfiles.git"}"
 DOTFILES_BRANCH="${DOTFILES_BRANCH:-main}"
 
 XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
+ZDOTDIR="${ZDOTDIR:-$DOTFILES/terms/shells/zsh}"
+export DOTFILES XDG_CONFIG_HOME ZDOTDIR
+
 AGENT_SKILLS_DIR="$HOME/.agents/skills"
 AGENT_SKILL_LOCK="$HOME/.agents/.skill-lock.json"
 DOTFILES_AGENT_SKILLS_DIR="$DOTFILES/agents/skills"
@@ -68,17 +71,12 @@ SSH_LINKS=(
 )
 
 # dotname|source
-# Directory links under `$XDG_CONFIG_HOME`
+# Directory links under `$XDG_CONFIG_HOME` that are not linked by mise tools
 CONFIG_DIR_LINKS=(
-	"bottom|$DOTFILES/tools/bottom"
-	"gh|$DOTFILES/tools/gh"
 	"ghostty|$DOTFILES/terms/emulators/ghostty"
-	"lazygit|$DOTFILES/tools/lazygit"
 	"mise|$DOTFILES/tools/mise"
 	"nvim|$DOTFILES/editors/nvim/lazyvim"
 	"opencode|$DOTFILES/agents/opencode"
-	"journal|$DOTFILES/tools/tjournal"
-	"zellij|$DOTFILES/tools/zellij"
 )
 
 # =========================================================================== #
@@ -309,10 +307,6 @@ clone_zsh_plugins() {
 	done
 }
 
-# =========================================================================== #
-# 5. Configuration links
-# =========================================================================== #
-
 link_file() {
 	local src="$1"
 	local dst="$2"
@@ -325,8 +319,7 @@ link_file() {
 	fi
 
 	if [[ -e "$dst" || -L "$dst" ]]; then
-		local backup
-		backup="$dst.backup-$(date +%Y%m%d-%H%M%S)"
+		local backup="$dst.backup-$(date +%Y%m%d-%H%M%S)"
 		warn "Backing up $dst to $backup"
 		run mv "$dst" "$backup"
 	fi
@@ -380,7 +373,7 @@ link_agent_skill_lock() {
 }
 
 link_configs() {
-	step "Linking configurations"
+	step "Linking non-mise configurations"
 
 	assert_under_home "$XDG_CONFIG_HOME"
 	run mkdir -p "$XDG_CONFIG_HOME"
@@ -409,7 +402,7 @@ link_configs() {
 }
 
 # =========================================================================== #
-# 6. Tools (mise)
+# 5. Tools (mise)
 # =========================================================================== #
 
 provision_tools() {
@@ -426,7 +419,7 @@ provision_tools() {
 }
 
 # =========================================================================== #
-# 7. Default shell
+# 6. Default shell
 # =========================================================================== #
 
 set_default_shell() {

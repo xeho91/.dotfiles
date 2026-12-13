@@ -115,6 +115,7 @@ never\:"Never query the terminal for its colors"))' \
 '--wrap-right-symbol=[End-of-line wrapped content symbol (right-aligned)]:STRING:_default' \
 '--zero-style=[Style string for unchanged lines]:STYLE:_default' \
 '--24-bit-color=[Deprecated\: use --true-color]:auto|always|never:(auto always never)' \
+'--agent-instructions[Print instructions for AI agents on using delta]' \
 '--color-only[Do not alter the input structurally in any way]' \
 '--dark[Use default colors appropriate for a dark terminal background]' \
 '--light[Use default colors appropriate for a light terminal background]' \
@@ -128,9 +129,7 @@ never\:"Never query the terminal for its colors"))' \
 '--show-config[Display the active values for all Delta options]' \
 '--show-syntax-themes[Show example diff for available syntax-highlighting themes]' \
 '--show-themes[Show example diff for available delta themes]' \
-'--tui[Run delta as a live interactive git interface, based on gitu]' \
-'--gitu[Run delta as a live interactive git interface, based on gitu]' \
-'--agent-instructions[Print instructions for AI agents on using delta]' \
+'--tui[--tui and --gitu are aliases for \`delta tui\`. They are not listed in help output]' \
 '-h[Print help (see more with '\''--help'\'')]' \
 '--help[Print help (see more with '\''--help'\'')]' \
 '-V[Print version]' \
